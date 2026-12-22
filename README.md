@@ -28,6 +28,27 @@ If they were all countably colorable, give every vertex the sequence of its colo
 
 Section 2 implements that argument at all double successors and handles limits separately. Sections 3–9 construct a model in which the inputs hold together. The references give the earlier results of Galvin, Komjáth, Foreman and Laver, Foreman, Cummings, Eskew, Eskew and Hayut, Tsukuura, DotCSV and Yi Yu, with their roles in the proof.
 
+## Where the centered ideals come from
+
+[Chromatic interpolation for infinite graphs, §§3–9](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/65a0001d83c12549c24a6bf1b524be21952cc006/paper.pdf)
+
+**Indexing the successors.** Start from ZFC + GCH + a huge cardinal. Proposition 12 (§6) gives the prepared model $W$. Fix consecutive points $u<v$ of the Radin club, both Mahlo in $W$ (§7, Eskew Lemma 6.4). Write $u_i=(u^{+i})^W$, with $u_0=u$. In §9 the cone factors as $F_u\times D_{u,v}\times T_v$. For the ideals take the gap factor $D_{u,v}$ first, then the lower factor $F_u$, then the upper factor $T_v$.
+
+**Supply.** Write $C(\kappa)$ for a proper uniform $\kappa$-complete ideal with $\kappa$-centered positive quotient (§3). All four applications of Proposition 12(ii) use Lemma 11 (§5), built from Lemmas 8–10 (§4). The parameters below denote iteration endpoints. The final starting cardinal is $s=\lvert u\rvert$.
+
+| Final cardinal | Lemma 11 parameters $(m,\kappa,\delta,\lambda)$ | When the witness is available |
+|---|---|---|
+| $s^+=u_1$ | $(u,u_1,u_1,u_2)$ | In $W$, preserved by gap closure |
+| $s^{++}=u_2$ | $(u_1,u_2,u_2,u_3)$ | In $W$, preserved by gap closure |
+| $s^{+3}=u_3$ | $(u_2,u_3,u_3,u_4)$ | In $W$, preserved by gap closure |
+| $s^{+4}=u_4=\lvert v\rvert$ | $(u_3,u_4,v,v^+)$ | In $W[D_{u,v}]$, by the collapse clause |
+
+At the preparation cut before stage $m$, §6 verifies GCH at and above the regular cardinal $m$, the three Mahlo parameters and the almost-huge tower from $\kappa$ to $\lambda$. The intervening forcing $\mathbb A$ of Lemma 11 is trivial in the first three rows. In the fourth it is $\kappa$-closed, $\delta$-cc and of size at most $\delta$. The $\lambda$-closed preparation tail preserves the short cases. In the long case §6 commutes it past the collapse using Easton’s lemma. Thus the fourth row **does not require** $C(u_4)$ in $W$.
+
+**Preservation in every row.** The gap is a cone of $\operatorname{Col}(u_4,v)$. It adds no subsets of $u_3$, so $2^m=m^+=\kappa$ still holds by Proposition 12(i). The lower factor includes the bottom collapse. It is $u$-centered by Lemma 13 (§7) at limit points and by size at the minimum and successor points (§9). Hence it is $m$-centered. Lemma 6 (§3) preserves $C(\kappa)$ via the generated ideal and gives $\kappa=|m|^+$ even when $m$ collapses. The upper factor adds no subsets of $v^{++}$ over the other factors (§7, Eskew Corollary 6.7), enough to preserve all four witnesses.
+
+**Exhaustion.** The minimum of the club becomes countable. Limit points remain cardinals by cofinality of the preserved successors below them. The next block starts at $|v|$. Lemma 14 (§8) preserves regularity at the top. With §9’s GCH calculation one passes to $V_\rho$ for the least inaccessible $\rho$. All required witnesses belong to it by rank. Lemma 5 (§3) gives the function colorings and Theorem 4 (§2) gives interpolation. Lean checks the graph reduction under its stated hypotheses. The forcing and relative consistency argument are written proofs.
+
 ## Reproduction
 
 Run these commands from the repository root with Python 3.10+, Poppler and either Tectonic or pdfLaTeX installed.
