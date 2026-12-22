@@ -1,0 +1,9 @@
+Palette.lean incorporates the definition SimpleGraph.chromaticCardinal from
+Formal Conjectures, copyright 2025 The Formal Conjectures Authors.
+Source at the revision consulted on 22 December 2026
+https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+
+The copied definition is licensed under Apache License 2.0, supplied as
+LICENSE-APACHE. The module header identifies the modification. No theorem
+or proof from the problem file is used. Original proof code and scripts
+are licensed under the MIT license at the repository root.

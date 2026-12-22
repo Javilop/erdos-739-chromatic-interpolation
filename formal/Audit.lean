@@ -1,0 +1,33 @@
+import ModelStep
+
+#print axioms Galvin.earlier
+#print axioms Galvin.initial
+#print axioms Galvin.omitPoint
+#print axioms Galvin.tests
+#print axioms Galvin.linked_agreement
+#print axioms Galvin.palette_le
+#print axioms Galvin.palette_of_le
+#print axioms Galvin.palette_of_bound
+#print axioms Galvin.successorStep
+#print axioms Galvin.mono
+#print axioms Galvin.zone_le
+#print axioms Galvin.option_bound
+#print axioms Galvin.byClass
+#print axioms Galvin.split
+#print axioms Galvin.glue
+#print axioms Galvin.small_cover
+#print axioms Galvin.singularDescent
+#print axioms Galvin.paletteProduct
+#print axioms Galvin.below_power
+#print axioms Galvin.one_coordinate
+#print axioms Galvin.targetSingular
+#print axioms Galvin.compactness
+#print axioms Galvin.countableStep
+#print axioms Galvin.spanning_eq
+#print axioms Galvin.predecessor
+#print axioms Galvin.step
+#print axioms Galvin.spanning
+#print axioms Galvin.interpolation
+#print axioms Galvin.ideal_linked
+#print axioms Galvin.limit_arithmetic
+#print axioms Galvin.of_ideals

@@ -1,0 +1,1157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Chromatic interpolation for infinite graphs},pdfauthor={Javi Lopez with OpenAI Codex}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-739-chromatic-interpolation}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 739\quad / \quad SET THEORY AND GRAPHS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Chromatic interpolation}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez \enspace / \enspace OpenAI Codex \qquad\href{\repo}{\color{teal}Source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Qq}{\mathbb Q}
+\newcommand{\Rr}{\mathbb R}
+\newcommand{\Aa}{\mathbb A}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\GI}{\mathsf{GI}}
+\newcommand{\Eh}{\mathrm{EH}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\im}{{}^{\prime\prime}\!}
+\newcommand{\forces}{\Vdash}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.6em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\emergencystretch=1.25em
+\begin{document}
+{\noindent\fontsize{21}{25}\selectfont\bfseries\color{ink}Chromatic interpolation for infinite graphs\par}
+\medskip
+{\noindent\sffamily Javi Lopez with OpenAI Codex \quad / \quad 22 December 2026\par}
+\medskip
+\begin{abstract}
+We give a relative consistency proof of a positive answer to Galvin's
+subgraph question. Starting with GCH and a huge cardinal we obtain a model
+of ZFC and GCH in which every graph of infinite chromatic number admits a
+subgraph of each smaller infinite chromatic number. There is no restriction
+on the size of the graph. The negative consistency result is due to
+Komj\'ath. Our graph argument uses eventually different functions on the
+color palette. For the set-theoretic input we adapt Eskew's preparation
+and the Cummings--Radin construction, using a tree of collapses to obtain
+centered quotients and retaining centered ideals in
+the final extension.
+\end{abstract}
+
+\section*{1. Statement and strategy}
+
+For a simple graph $X$, write $\chi(X)$ for its vertex chromatic number.
+Galvin \cite{galvin} asked for the following assertion, recorded as
+Erd\H os problem 739 \cite{bloom}.
+\[
+ \GI\qquad \forall X\ \forall \nu\ \big(\aleph_0\le \nu<\chi(X)
+       \ \Longrightarrow\ \exists Y\subseteq X\ \chi(Y)=\nu\big).
+\]
+Here $\nu$ ranges over cardinals. Edges and vertices may be deleted.
+For infinite $\nu$, isolated vertices can always be put back.
+
+\begin{theorem}\label{th:main}
+If ZFC with GCH and a huge cardinal is consistent, then so is
+$\mathrm{ZFC}+\mathrm{GCH}+\GI$. Consequently $\GI$ is independent of
+ZFC relative to this hypothesis.
+\end{theorem}
+
+Komj\'ath \cite{komjath} proved that it is consistent with ZFC that a graph
+of chromatic number $\aleph_2$ has no subgraph of chromatic number
+$\aleph_1$. In the other direction, Shelah \cite[Theorem 4.1]{shelah}
+proved a transfer under $V=L$ for regular host size with small
+initial segments. In particular there is no such counterexample on
+$\aleph_2$ vertices in $L$. Our result concerns all host sizes in
+one model. It does not settle whether GCH by itself implies $\GI$.
+
+\step{Two reductions.}
+For a successor $\kappa=\mu^+$ let $\Eh(\kappa,\mu)$ be the
+Erd\H os--Hajnal graph on functions $\kappa\to\mu$, with edges between
+functions agreeing on fewer than $\kappa$ coordinates. We will arrange
+\[
+  \chi(\Eh(\mu^+,\mu))\le\mu^+ \qquad(\mu\text{ infinite}). \tag{1}
+\]
+The graph proof in Section 2 passes from (1) to interpolation at double
+successors by testing a proper coloring of the host. Singular cardinals
+are handled separately by a product argument. To realize (1), we first
+obtain centered ideals at selected cardinals. A separate preservation
+lemma transports the ideals through the forcing that changes cofinalities.
+
+\step{Sources of the construction.}
+Centered ideals and chromatic transfer go back to Foreman and Laver
+\cite{fl}. Foreman \cite{foreman} obtained simultaneous centered ideals.
+See also Tsukuura \cite{tsu}. Eskew and Hayut \cite[Theorem 73 and Corollary 74]{dense}
+compute function-graph colorings at finite indices below $\aleph_\omega$
+and derive reflection from dense ideals.
+We give the forcing argument for the joint arithmetic and coloring
+requirements so that no inference about the power function in a different
+forcing extension is needed.
+\section*{2. Interpolation without a bound on the number of vertices}
+
+\begin{proposition}\label{prop:test}
+If $\mu$ is infinite, $\kappa=\mu^+$ and (1) holds at $\mu$,
+every graph $X$ of chromatic number $\kappa^+$ has a spanning subgraph
+of chromatic number exactly $\kappa$.
+\end{proposition}
+\begin{proof}
+Choose injections $e_\beta:\beta\to\kappa$ for $\beta<\kappa^+$.
+Recursively choose $t_\beta:\kappa\to\kappa$ by taking
+\[
+ t_\beta(i)\in\kappa\setminus
+   \{t_\alpha(i):\alpha<\beta,\ e_\beta(\alpha)<i\}\qquad(i<\kappa).
+\]
+There are at most $|i|$ forbidden values. For any $\alpha<\beta$, the two
+functions disagree at every $i>e_\beta(\alpha)$.
+
+Fix a proper coloring $c:V(X)\to\kappa^+$. For $i<\kappa$ let $X_i$ retain
+the edges $uv$ of $X$ for which $t_{c(u)}(i)\ne t_{c(v)}(i)$. Then
+$\chi(X_i)\le\kappa$. If none has chromatic number $\kappa$, choose
+a proper $h_i:V(X)\to\mu$ for each $X_i$. Along each edge $uv$ of $X$,
+the functions
+\[
+  g_u:i\longmapsto h_i(u),\qquad g_v:i\longmapsto h_i(v)
+\]
+differ at all sufficiently large $i$. Pulling back a coloring from (1) now gives a
+proper $\kappa$-coloring of $X$, a contradiction.
+\end{proof}
+
+
+\step{Limit cardinals.}
+
+The singular-target conclusion in part (b) is already in work of
+Yi Yu \cite{yu1} \cite{yu2}, with stronger statements on disjoint
+witnesses. Our route to it used the product and disjoint-palette steps
+of DotCSV on problem 1175 \cite[Section 7]{dot}. We give the argument
+to make explicit the absence of a size bound on the host.
+
+\begin{lemma}\label{lem:limit}
+Suppose $\tau$ is a singular cardinal.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\chi(X)=\tau$, the chromatic numbers of induced subgraphs of $X$
+with chromatic number below $\tau$ are cofinal in $\tau$.
+\item If $\tau$ is strong limit and $\chi(X)=\tau^+$, there is a subgraph of
+$X$ with chromatic number $\tau$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $\delta=\cf(\tau)$. For (a), partition a proper palette of size $\tau$
+into $\delta$ parts of sizes below $\tau$. The corresponding induced
+subgraphs cannot have a common infinite chromatic bound $\sigma<\tau$,
+since disjoint palettes would give at most $\delta\cdot\sigma<\tau$ colors.
+
+For (b), first produce $\delta$ disjoint vertex sets each inducing chromatic
+number $\tau^+$. Take a proper $c:V(X)\to\tau^+$ and injections
+$d_\beta:\beta\to\tau$ for $\beta<\tau^+$. For $\alpha<\tau^+$ and
+$s<\tau$ put
+\[
+ W_{\alpha,s}=\{v:c(v)>\alpha,\ d_{c(v)}(\alpha)=s\}.
+\]
+The vertices with $c(v)\le\alpha$ require at most $\tau$ colors. For fixed
+$\alpha$ the remaining vertices have chromatic number $\tau^+$, so for some
+$s$ already $X[W_{\alpha,s}]$ has that number. The same $s$ works for
+$\tau^+$ many $\alpha$, and for that $s$ the sets are disjoint by injectivity.
+Call $\delta$ of the resulting graphs $Z_i$ for $i<\delta$.
+
+Choose infinite $\tau_i<\tau$ cofinal and increasing for $i<\delta$.
+By K\"onig's theorem,
+\[
+   \left|\prod_{j<\delta}\tau_j^+\right|>
+       \sum_{j<\delta}\tau_j=\tau .
+\]
+For each $Z_i$ encode a proper $\tau^+$-coloring by vectors in this product.
+Retain separately the edges whose vectors differ in coordinate $j$.
+These graphs have chromatic number at most $\tau_j^+<\tau$ and their
+edges cover $E(Z_i)$. At least one requires more than $\tau_i$ colors.
+Otherwise the vector of their separate colorings would color $Z_i$ using
+at most $\tau_i^\delta\le 2^{\tau_i\cdot\delta}<\tau$ colors.
+Choose one such graph for each $i$. Their disjoint union, with all cross
+edges omitted, has chromatic number exactly $\tau$.
+\end{proof}
+
+\begin{theorem}\label{th:graph}
+Let $\Theta$ be the first weakly inaccessible cardinal if one exists, and
+otherwise omit the bound $\Theta$. Suppose that below
+$\Theta$ every uncountable successor $\kappa=\mu^+$ satisfies (1)
+and every singular cardinal is strong limit. Then $\mathsf{GI}$ holds
+for all $X$ with $\chi(X)<\Theta$, without restriction on $|V(X)|$.
+\end{theorem}
+\begin{proof}
+Induct on $\chi(X)$. For $\chi(X)\le\aleph_0$ there is nothing to show.
+For an uncountable singular chromatic number use Lemma~\ref{lem:limit}(a)
+to obtain an intermediate value at least as large as the desired target and
+below $\chi(X)$. If necessary apply induction. Every remaining uncountable
+cardinal below $\Theta$ is a successor, say $\kappa^+$. It suffices to obtain
+a subgraph of chromatic number $\kappa$ and then apply induction for smaller
+targets. For $\kappa=\aleph_0$ choose successively disjoint finite subgraphs
+of unbounded finite chromatic numbers, using de Bruijn--Erd\H os compactness
+after each finite deletion. Their disjoint union works. For successor
+$\kappa>\aleph_0$ use Proposition~\ref{prop:test}. The only other case is
+singular $\kappa$, covered by Lemma~\ref{lem:limit}(b).
+\end{proof}
+
+\section*{3. Ideals and small centered forcings}
+
+A family of conditions is \emph{centered} if every finite subfamily has
+a common extension. A poset is $\rho$-centered if it is covered by
+$\rho$ centered families. Write $\mathsf C(\kappa)$ for the existence
+of a proper uniform $\kappa$-complete ideal $\I$ on $\kappa$ whose positive
+quotient is $\kappa$-centered. Equivalently, all positive sets can be
+assigned labels below $\kappa$ so that every finite intersection of sets
+with the same label is positive. Uniformity here means that all sets of
+size $<\kappa$ belong to the ideal. No normality will be needed.
+
+\begin{lemma}\label{lem:function}
+If $\kappa=\mu^+$ and $\mathsf C(\kappa)$ holds, then (1) holds at $\mu$.
+\end{lemma}
+\begin{proof}
+For each function $f:\kappa\to\mu$, some $\xi_f<\mu$ has positive cell
+$A_f=\{i:f(i)=\xi_f\}$ by completeness. Color $f$ by $\xi_f$ and the label
+of $A_f$. Equal colors imply agreement on a positive set, hence on
+$\kappa$ indices. There are at most $\mu\cdot\kappa=\kappa$ colors.
+\end{proof}
+
+\begin{lemma}\label{lem:preserve}
+Suppose $\mu$ is infinite, $\kappa=\mu^+=2^\mu$, and $\I$ witnesses
+$\mathsf C(\kappa)$. If $F$ is $\mu$-centered then in the extension
+$\kappa=|\mu|^+$ and the ideal generated by $\I$ witnesses $\mathsf C(\kappa)$.
+\end{lemma}
+\begin{proof}
+The $\kappa$-chain condition preserves $\kappa$ and its regularity.
+An ordinal between $\mu$ and $\kappa$ already had size $\mu$, giving
+the asserted successor identity even if $\mu$ collapses. Let $\mathcal J$
+consist of subsets of old members of $\I$. For any sequence of length
+$<\kappa$ of old null covers, decide its length and use a maximal
+antichain per term. The union of the $<\kappa$ possible covers belongs
+to $\I$. This proves completeness of $\mathcal J$. It contains the
+bounded sets, so is uniform.
+
+Write $F=\bigcup_{i<\mu}F_i$ with each $F_i$ centered. For a nice name
+$\dot X$ for a subset of $\kappa$, put
+\[
+ A(\dot X,i)=\{\alpha<\kappa:\exists q\in F_i\ (q\forces\alpha\in\dot X)\}.
+\]
+Record, for each $i$, the old label of this set, or a null marker.
+There are at most $\kappa^\mu=\kappa$ records in the ground model.
+In the extension choose a name for each set and use its record.
+
+Suppose $p$ forces a nonempty finite list of names with equal records
+to be $\mathcal J$-positive while their intersection is covered by
+a fixed $B\in\I$, strengthening to decide the names and cover.
+The possible members of the first name below $p$ form an $\I$-positive
+set. Splitting according to the centers witnessing membership below $p$,
+some $i$ has a positive piece, and there is a $q_0\in F_i$ below $p$.
+The sets $A(\dot X,i)$ for all the names in the list now have the
+same positive label. Choose $\alpha$ in their intersection outside $B$.
+The corresponding membership witnesses in $F_i$, together with $q_0$,
+have a common extension. This contradicts the choice of $p$.
+\end{proof}
+
+\step{Forcing conventions.}
+Stronger conditions are smaller. A $\rho$-closed order admits lower
+bounds for decreasing sequences of length $<\rho$, and $\rho$-cc means
+that every antichain has size $<\rho$. A projection preserves order and
+the top and lifts any refinement of its value to a condition mapping
+below that refinement. Images of filters under projections always mean
+the filters they generate. Write $\Col(a,b)$ for partial maps from $a$
+to $b$ of size $<a$, ordered by extension. We use \emph{Mahlo} in the
+strong sense, with stationarily many inaccessibles below the cardinal.
+We refer to Eskew \cite{eskew} as E, retaining his numbering.
+\section*{4. A tree of collapses}
+
+We need a collapse that can be used again in a later extension to
+cover all the old conditions by few centered sets. We include
+copies of the forcing above each possible higher root. All nodes have
+finite depth. A condition need not have finite height.
+
+\begin{definition}
+For infinite regular $m$ and inaccessible $l>m$, define $R(m,l)$ as
+follows. The root has label $m$. At a node $s$ with label $a$ there are
+\begin{itemize}
+\item a child $s^\frown(b,i)$ for each regular $a<b<l$ and $i<a$,
+with label $b$,
+\item terminal positions $(s,b,i,\xi)$ for each regular $a\le b<l$
+and $i,\xi<a$, with values in $b$.
+\end{itemize}
+A condition is a partial assignment to terminal positions. At every
+node with label $a$, the number of specified positions there plus the
+number of children having any specified position in their subtree
+is $<a$. Order by extension. The factor at fixed $(s,b,i)$ is
+$\Col(a,b)$.
+\end{definition}
+
+\begin{lemma}\label{lem:tree}
+$R(m,l)$ has size $l$ and directed infima for families of size $<m$.
+If $l$ is Mahlo then $R(m,l)$ is $l$-cc and forces $l=m^+$.
+Restrictions to terminal labels $b<t$ for $t<l$ give increasing
+regular suborders of size $<l$ covering the forcing.
+\end{lemma}
+\begin{proof}
+Unions work for the directed infima, and for finite families agreeing on
+overlaps. At each finite depth the number of used nodes and positions is
+$<l$ by regularity, so the whole condition has size $<l$. This gives
+the stated size by inaccessibility. The restriction below $t$ is a
+projection since a stronger restriction can be united with the original
+condition. Its positions and values have labels bounded in $l$, giving
+the smaller size.
+
+Suppose $\langle p_\alpha:\alpha<l\rangle$ were an antichain. At each
+inaccessible $\alpha\in(m,l)$ the restriction of $p_\alpha$ to $b<\alpha$
+is in $V_\alpha$ by the same level count. Press down a rank bound,
+then take a stationary set with the same restriction, since each
+bounded rank has size $<l$. Choose two indices in that set, the later
+above all labels of the earlier condition. The conditions agree on all
+overlaps. This contradiction proves the chain condition. The root
+factors collapse every regular $b\in[m,l)$ to size at most $m$, while
+$m$ and $l$ are preserved.
+\end{proof}
+
+\begin{lemma}[Term projection]\label{lem:term}
+Let $a<l$ be regular and inaccessible respectively. Suppose $\Aa$ is
+$a$-cc of size $\le a$, and $b^{<a}=b$ for every regular $b\in[a,l)$.
+There is a projection
+\[
+  \Aa\times R(a,l) \ \longrightarrow\ \Aa*\dot R(a,l)
+\]
+where the second tree on the right is formed in the extension.
+For a fixed generic, evaluation of the ground tree preserves domains
+and unions of finitely many agreeing conditions.
+\end{lemma}
+\begin{proof}
+As in E, Lemma 4.1, at each terminal type $b$ enumerate by $b$ all
+$\Aa$-names forced to be ordinals below $b$, modulo forced equality.
+This is possible by deciding antichains of size $<a$. Replace a terminal
+value by the name it indexes. The labels of the tree are unchanged
+since $\Aa$ preserves regular cardinals at least $a$ and cannot create
+new ones. This defines the projection candidate.
+
+For lifting, suppose $p$ in $\Aa$ forces a refinement of the evaluated
+tree condition. At every fixed node of label $c$, the set of all
+children and terminal positions possibly used there below $p$ has size
+$<c$. Indeed the corresponding name has size $<c$ and $\Aa$ is
+$c$-cc. Bound the length of an enumeration by a deciding antichain,
+then cover each entry by such an antichain. Taking all possibly used
+terminal positions therefore produces a single legal ground support,
+even for unbounded finite depths. At new positions take a name for
+the requested value when specified under $p$, defaulting to zero
+otherwise. The old entries already work wherever required. This gives
+the lift. The assertion on unions holds position by position.
+\end{proof}
+
+\begin{lemma}[Centering the old tree]\label{lem:center}
+Let $W$ be a forcing extension of $V$ preserving the regulars in
+$[d,l]$, with $m<d<l$ infinite regular in $V$, $l$ Mahlo in $W$ and
+$d^{<d}=d$ in $W$. If $H$ is $R(d,l)^W$-generic over $W$, then
+$R(m,l)^V$ is $d$-centered in $W[H]$.
+\end{lemma}
+\begin{proof}
+The regular cardinals in $[d,l]$ are the same in $V$ and $W$,
+since an old witness to nonregularity remains a witness.
+Thus the trees rooted at such cardinals below $l$ use the same positions.
+For each regular $a$ of $V$ in $[d,l)$, first cover $R(a,l)^V$ by
+$d$ centered sets. For $a>d$ use the $d$ copies of the subtree at
+immediate children of the root of $R(d,l)^W$ having label $a$. A given
+old condition belongs to the generic filter of some copy, since it
+can be put in a fresh copy below any condition. This is a dense
+requirement for each old condition. For $a=d$ partition the $d$ copy
+indices into $d$ pieces of size $d$ at each root terminal type and
+each root child type. This displays $d$ copies of the whole tree
+with $<d$ support, so the same argument applies. Assigning a copy
+to each condition gives the desired cover, since same-copy conditions
+agree on overlaps and their finite unions are legal already in $V$.
+
+For $p\in R(m,l)^V$ keep a record of all its terminals at nodes with
+label $<d$, \emph{including} terminals of type $b\ge d$, and of the
+first nodes with label $\ge d$ along used paths. The number of entries
+is $<d$ by the level count in $V$, since $d$ is regular uncountable.
+At terminals encode values by fixed injections $b\to d$ in $W[H]$.
+At first high nodes record the center of the whole subtree just
+constructed. There are at most $l$ positions for such records.
+
+In $W[H]$, $l=d^+\le 2^d$ and $d^{<d}=d$. Assign distinct binary
+strings of length $d$ to the positions. For each record choose a set
+of $<d$ bits separating its domain, by taking a distinguishing bit
+per pair. Color the record by this set of bits and the table of values
+indexed by the restricted strings. There are at most $d$ colors by
+$d^{<d}=d$. Equal colors imply agreement on common positions. For a
+finite family of such conditions the low assignments therefore agree
+and common high subtrees are compatible. Their union is a ground
+condition, as required.
+\end{proof}
+\section*{5. An ideal across a prescribed gap}
+
+For reference, the tower form of almost hugeness used below is E,
+Lemma 2.7. For an almost huge $\kappa$ with target $\lambda$ we take
+a tower embedding $j:V\to M$ with
+\[
+  \operatorname{crit}(j)=\kappa,\quad j(\kappa)=\lambda,\quad
+  M^{<\lambda}\subseteq M,\quad
+  \sup j\im\lambda=j(\lambda)<\lambda^+ .
+\]
+E, Lemma 2.9, is the lifting lemma for such a tower. If
+$\Pp\subseteq V_\kappa$, $j(\Pp)$ is $\lambda$-cc and projects to
+$\Pp*\dot Q$ identically on $\Pp$, it gives a lift through the projected
+generic inside the extension by $j(\Pp)$ provided $Q$ is
+$(\kappa,\lambda)$-nice. Here that means an increasing cover by $\lambda$
+regular suborders of size $<\lambda$, with binary infima for compatible
+pairs and directed infima for sets of size $<\kappa$ both in each
+suborder and in $Q$.
+
+\begin{lemma}\label{lem:gap}
+Suppose $m<\kappa\le\delta<\lambda$, where $m$ is infinite regular,
+$\kappa,\delta,\lambda$ are Mahlo and $\kappa$ is almost huge with
+target $\lambda$. Assume GCH at cardinals $\ge m$. Force in order with
+\[
+  \Pp=R(m,\kappa),\qquad \Aa,\qquad R(\delta,\lambda)
+\]
+where each poset is taken in its stage model, and $\Aa$ is
+$\kappa$-closed, $\delta$-cc and of size $\le\delta$. If $\delta=\kappa$
+take $\Aa$ trivial. If $\delta>\kappa$ force also with
+$\Col(\kappa,\delta)$ at the end. Then $\mathsf C(\kappa)$ holds.
+\end{lemma}
+\begin{proof}
+\step{The first projection.}
+For a tower as above, $j(\Pp)=R(m,\lambda)^V$ by closure of $M$,
+and this is $\lambda$-cc. Project onto $\Pp$ by restriction to all
+terminal labels below $\kappa$. Independently retain the subtree at
+one fixed immediate child of label $\kappa$. The two parts can be
+strengthened independently by union, so there is a projection onto
+$\Pp\times R(\kappa,\lambda)^V$. Compose with Lemma~\ref{lem:term}
+through $\Pp$ to obtain
+\[
+   \pi:j(\Pp)\longrightarrow \Pp*\dot Q,\qquad
+   Q=R(\kappa,\lambda)^{V[G]} ,
+\]
+where $G$ is the first generic. Here $\Pp$ is $\kappa$-cc of size
+$\kappa$, and the exponent bounds follow from the hypotheses.
+For $p\in\Pp$ the value is $(p,\dot 1)$. By Lemma~\ref{lem:tree} and
+unions, $Q$ is $(\kappa,\lambda)$-nice, as $\lambda$ remains Mahlo.
+
+Let $\widehat G$ be generic for $j(\Pp)$ and let
+$G*K=\pi[\widehat G]$. In $V[\widehat G]$, E, Lemma 2.9 supplies
+\[
+   j_0:V[G]\longrightarrow M[\widehat G],\qquad
+   \widehat K\subseteq j_0(Q)\ \text{generic over } M[\widehat G],
+   \qquad j_0\im K\subseteq\widehat K .
+\]
+
+\step{The second projection.}
+In $V[G]$ project $Q$ onto the desired remaining forcing $S$.
+When $\delta=\kappa$ take the identity. Otherwise use two distinct
+root factors $\Col(\kappa,\delta)$ and a separate immediate subtree
+of label $\delta$. The first factor projects to $\Aa$. Indeed map
+the tree of initial segments of maps $\kappa\to\delta$ of length
+$<\kappa$ into $\Aa$, starting at the top, mapping the immediate
+successors onto the cone below the current value and taking a lower
+bound at a limit. Send a partial map to the image of its longest
+initial segment. The first missing coordinate permits any requested
+strengthening. The second factor is the final collapse, unchanged
+through $\Aa$ and $R(\delta,\lambda)$ by closure. Apply
+Lemma~\ref{lem:term} through $\Aa$ to the subtree. Its exponent
+hypothesis holds in $V[G]$ by GCH at and above $\delta$, since
+$|\Pp|=\kappa<\delta$. We obtain a projection
+\[
+   \sigma:Q\to S=(\Aa*\dot R(\delta,\lambda))\times\Col(\kappa,\delta).
+\]
+Write $F=\sigma[K]$, with coordinates $h,H,g$ respectively, keeping
+only $H$ in the identity case. Then
+$j_0(\sigma)[\widehat K]$ is generic for $j_0(S)$ over $M[\widehat G]$
+and contains $j_0\im F$. By Silver's criterion this gives an elementary
+lift on $V[G][F]$ with critical point $\kappa$. In particular this
+step does not require $K$ to belong to $V[G][F]$.
+
+\step{The quotient.}
+Work in $V[G][F]$ and let $D$ be the quotient of $j(\Pp)$ by the
+composite projection and this generic, presented by the conditions
+whose images lie in the generic. Put $W=V[G][h]$ with the trivial
+coordinate suppressed. The regulars in $[\delta,\lambda]$ have been
+preserved, and $\delta^{<\delta}=\delta$ in $W$. Indeed before $\Aa$
+this holds for $\delta>\kappa$ by inaccessibility, and a
+$\delta$-cc forcing of size at most $\delta$ preserves the equality by
+counting antichains deciding short sequences. For $\delta=\kappa$ use
+the same argument directly for $\Pp$. Also $\lambda$ remains Mahlo.
+By Lemma~\ref{lem:center}, in $W[H]$ all ground $j(\Pp)$-conditions
+can be colored by $\delta$ colors with finite agreement on overlaps.
+
+Retain these colors on $D$. If $\delta>\kappa$, record also the two raw
+ground restrictions to the designated root collapse factors of the
+$\kappa$-subtree, before any name evaluation. There are at most
+$\delta$ possibilities for this pair in $V$. After $g$ all these
+records together cost only $\kappa$ colors.
+
+For a finite family of conditions of one color take their ground union.
+Its low restriction belongs to $G$ by directedness and weakening.
+The first term evaluation commutes with unions. The extra raw factors
+when present are identical, so their possibly nonlinear image in $h$
+and their image in $g$ are unchanged. The restriction giving $H$ is
+again a union after the required evaluations, and belongs to $H$ by
+directedness and weakening. Thus the union is in $D$. This proves that
+$D$ is $\kappa$-centered, a claim stronger than mere centeredness of
+the ambient poset in the intermediate model.
+
+\step{Deriving the ideal.}
+In forcing with $D$, take the lifted embedding $j^*$ on $V[G][F]$
+above. To each $X\subseteq\kappa$ in this model assign the Boolean value
+\[
+           b_X=\Vert\,\kappa\in j^*(X)\,\Vert_{\mathrm{RO}(D)} .
+\]
+This is a set-sized construction. Fix names for the lifted generics
+by the maximum principle. In the tower lift, one can fix well-orders
+of the antichains and of the sets of possible choices and use the least
+choice at each step. Only a name for the generic filter is needed.
+Use a ground set of nice names for
+subsets of $\kappa$ and their images by the ground tower, evaluated
+with those generics. The lift ensures independence of the name chosen.
+Elementarity and the critical point give a Boolean homomorphism
+preserving joins of length $<\kappa$, killing all bounded sets and
+sending $\kappa$ to one. Its kernel is the required uniform
+$\kappa$-complete ideal. The nonzero part of the completion of $D$ is
+$\kappa$-centered by upward closure of the centers of its dense
+subset. Equal labels on the nonzero $b_X$ give nonzero finite meets,
+so the same conclusion holds for the positive quotient.
+\end{proof}
+\section*{6. Simultaneous preparation}
+
+\begin{proposition}\label{prop:prep}
+Starting with GCH and a huge cardinal, one can obtain a model $W$
+with an inaccessible $\theta$ satisfying the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item GCH holds at every Mahlo $u\le\theta$ and its first finitely
+many successors.
+\item At each Mahlo $u<\theta$, $\mathsf C(u^{+i})$ holds for
+$1\le i\le3$. For Mahlo $u<v<\theta$ we have
+$\Col(u^{+4},v)\forces\mathsf C(u^{+4})$.
+\item There is a $(\theta,(2^\theta)^+)$-extender whose ultrapower
+contains $V_{\theta+2}^W$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\step{Ground points.}
+Start with a huge $\theta$ of target $\Omega$. The huge target model is
+closed under $\Omega$-sequences, so $\Omega$ is Mahlo also in $V$.
+As in E, p.~17, take a set $X$ in the derived normal measure on
+$\theta$ such that whenever $\alpha<\beta$ are in $X$, $\alpha$ is
+almost huge with target $\beta$. To recall why, the tower derived up
+to $\Omega$ belongs to the huge target model by closure, and the tower
+test is first order over the corresponding rank with the tower predicate
+(E, Lemma 2.7). Thus measure-one many $\alpha$ have towers to $\theta$.
+For each such $\alpha$, measure-one many $\beta$ admit a tower from
+$\alpha$ to $\beta$, since a tower to $\theta$ is in the huge target
+model and $\alpha$ is fixed there. Take the normal diagonal intersection
+and intersect with the first measure-one set. In particular every
+member of $X$ is Mahlo.
+
+\step{The iteration.}
+Let $C_0$ be the closure of $X\cup\{\omega\}$ below $\theta$.
+For $a\in C_0$ let $c(a)$ be its next point, and put
+\[
+ b(a)=
+ \begin{cases}
+ (a^+)^V & \text{if $a$ is a non-Mahlo limit point of $C_0$,}\\
+ a & \text{otherwise.}
+ \end{cases}
+\]
+As in E, Section 5, use an Easton-support iteration $\Pp_\theta$,
+here with $R(b(a),c(a))$ computed at stage $a$. All other stages
+are trivial. Supports are bounded below every ground inaccessible
+in the actual ordinal heights of the stages. Write $\Pp_t$ for the
+segment strictly below $t$.
+
+Take a tower embedding $j:V\to M$ at $\theta$ of target $\Omega$
+as in Section 5. We will force with the \emph{whole} image
+$\Pp_\Omega=j(\Pp_\theta)$. Its rules below $\Omega$ are computed
+with $j(X)$, and below $\theta$ they give exactly the old iteration.
+The point $\theta$ is a Mahlo limit of $X$. Closure of $M$ under
+$<\Omega$-sequences gives agreement on $V_\Omega$. We detail the
+presentation and preservation facts, applying equally to the two
+lengths.
+
+\step{Names and tail closure.}
+At a stage $a$ with $c=c(a)$ the prefix has size
+$\le b(a)<c$ by the induction below. Use names for graphs, with
+default empty value where necessary, normalized by deciding antichains
+for entries. A condition has $<c$ entries in the stage model, so
+$<c$ possible entries suffice by the chain condition. There are at most
+$c$ such normalized names, all of rank $<c$, by inaccessibility.
+Use all such names, working modulo forcing equivalence when taking
+infima. This presentation is uniform. At an inaccessible limit of
+the active stages all conditions of the prefix have rank below that
+limit, in particular $\Pp_\theta\subseteq V_\theta$.
+
+At a cut $a$ as above the quotient can be presented as the full
+tail iteration in the prefix extension. A name for an allowed support
+is covered by the ground set of its possible members. At each ground
+inaccessible $\rho>a$ the union of possible members below $\rho$
+is bounded, since each prefix condition forces only a bounded set
+of particular members there and $|\Pp_a|<\rho$. This justifies the
+usual translation of iterated names across the cut.
+
+The tail from $a$, and each of its initial segments, has directed
+infima for families of size $<b(a)$. Take the union of supports,
+which is allowed since the ground inaccessible cuts above $a$
+remain regular at the cut. At each coordinate the prefix already
+constructed forces that the relevant graphs form a directed family
+of size below the stage base. Use their union, defaulting to the
+empty graph off the case where that union is legal. The resulting
+condition is the greatest lower bound by induction on coordinates.
+The construction commutes with initial restriction up to equivalence.
+For closure up to a limit the argument only uses the stage bases
+already verified at earlier stages.
+
+\step{Cardinal induction.}
+The initial prefix at $\omega$ is trivial. At an isolated endpoint
+$c=c(a)$ the size of the segment through stage $a$ is $\le c$
+by the name bound. The forcing before that stage has size $<c$,
+so preserves Mahloness of $c$. The stage is $c$-cc and $b(a)$-closed
+and leaves $c=b(a)^+$ by Lemma~\ref{lem:tree}. The later tail is
+$c$-closed.
+
+At a limit point $a$ the earlier isolated endpoints remain cardinals
+by the tail closure just proved. They are cofinal in $a$, so it too
+is a cardinal. At a ground singular limit the segment has size at
+most $a^a=a^+$ by GCH and the earlier bounds. The old cofinal sequence
+keeps $a$ singular. If the old $a^+$ were collapsed or singularized,
+its new cofinality would be a regular cardinal $\le a$, hence $<a$.
+Choose an earlier isolated endpoint $c<a$ above this length. By
+$c$-closure the cofinal sequence would already be added by $\Pp_c$,
+of size $\le c<a$, which is impossible. This verifies the specified
+base at such a limit.
+
+At a ground regular limit point $a$ the cardinal is inaccessible and
+the direct limit has size $\le a$. As before, a drop in cofinality
+would be seen at an earlier isolated endpoint and is impossible.
+For any $\xi<a$ the subsets of $\xi$ are already added by a prefix
+of size $\le c$ at some such $c>\xi$, so $a$ remains strong limit.
+Its old successor is preserved by size. At a ground Mahlo limit
+the segment is also $a$-cc. In an alleged antichain indexed by $a$,
+press down a bound on each support below its index on the stationary
+set of inaccessible indices. There are $<a$ possibilities for
+restrictions up to this common bound. Choose two equal ones with the
+later index above the support of the earlier condition. The remaining
+supports are disjoint, so pasting gives compatibility.
+
+These calculations apply also at $\Omega$, which remains inaccessible.
+No new Mahlo cardinal can appear at a ground non-Mahlo point,
+since an old club avoiding inaccessibles persists at a regular cardinal,
+and no new regular limit of ground cardinals can be created from a
+successor or a singular cardinal. Here we also use ground GCH to
+identify regular uncountable limits with inaccessibles. The collapsed
+intervals and the isolated endpoints therefore leave only ground
+Mahlo limit points as candidates below $\theta$.
+
+\step{Arithmetic and ideals.}
+At such a point $u$, also at $\theta$, and at each of their first
+finitely many successor endpoints $m$, the prefix has size $\le m$.
+GCH at and above $m$ holds before its next tree stage by counting
+names from this prefix over ground GCH. For $c=c(m)$ the next stage
+has size $c$ and is $c$-cc, so there are at most $c$ nice names for
+subsets of $m$ by inaccessibility of $c$ before the stage. Hence
+$2^m=c=m^+$, preserved by the $c$-closed tail.
+The same reasoning applies to each surviving Mahlo below $\Omega$
+using $j(X)$ in place of $X$. At and above $\Omega$ the size bound
+$|\Pp_\Omega|\le\Omega$ and ground GCH give GCH by counting names.
+In particular the arithmetic used for the guides in Section 7 holds
+at every Mahlo cardinal in the prepared model.
+
+For $\kappa=u^{+i}$, $1\le i\le3$, let $m$ be its predecessor,
+$\delta=\kappa$ and $\lambda$ the next endpoint. For a pair $u<v$
+as in (ii), take $m=u^{+3}$, $\kappa=u^{+4}$, $\delta=v$ and
+$\lambda=v^+$, all read as endpoints of the prepared iteration.
+In either case $\kappa,\lambda$ are isolated points in $X$.
+In the extension by $\Pp_m$ the hypotheses of Lemma~\ref{lem:gap}
+hold. Indeed $\Pp_m\in V_\kappa$ has size $\le m$, so the old
+almost-huge embedding lifts using the same small generic on both
+sides, preserving closure of the target under $<\lambda$-sequences
+by names. Deriving the tower of length $\lambda$ from the lift gives
+a tower in this small extension. Indeed the lift on names is defined
+from the old tower and the small generic, and its target contains
+all the required seeds $j\im\alpha$ for $\alpha<\lambda$.
+One can also see generation directly. A name in the old target
+has the form $j(f)(j\im\alpha)$ by E, Lemma 2.7(2). Replacing invalid
+names in $f$ by the empty name and evaluating pointwise in the
+small generic gives a representing function for its interpretation
+under the lifted embedding, with the same seed.
+The three required Mahlo cardinals are preserved up to this cut. In the long case the intervening segment from $\kappa$
+to $\delta$ is $\kappa$-closed, of size $\le\delta$, and $\delta$-cc
+by factoring $\Pp_\delta$ at $\kappa$.
+
+The lemma now gives exactly the desired ideal after the stage ending
+at $\lambda$, in the long case after also taking the indicated
+collapse. The remaining tail is $\lambda$-closed, $\lambda=\delta^+$.
+It preserves the short-case ideal. In the long case the collapse is
+unchanged by the tail and has size $\delta$. Commute these two
+forcings. By Easton's lemma (E, Lemma 2.4) the tail is still
+$\lambda$-distributive after the collapse, since it preserves
+$\lambda$ and the size bound on the collapse. In particular it adds
+no subsets of $\kappa$ or short sequences of them, so the ideal and
+its centering persist. This proves (i) and (ii).
+
+\step{Lifting the top tower.}
+Write $\widehat G=G*H$ for the $\Pp_\Omega$-generic split at $\theta$,
+and $W=V[\widehat G]$. First lift to
+$j_0:V[G]\to M[\widehat G]$ using the initial segment.
+By the $\Omega$-cc and closure of $M$, $M[\widehat G]$ is closed under
+$<\Omega$-sequences in $W$. For ordinal sequences use deciding
+antichains. For elements of the model choose names in $M$ and code
+them by ordinals from a well-order in $M$ of a sufficiently large
+rank of names.
+
+Let $Q$ be the tail from $\theta$ to $\Omega$ in $V[G]$, with
+regular initial segments $Q_t$ cut at $t<\Omega$. These have size
+$<\Omega$ and cover $Q$. In $V[G]$, $\Omega$ is inaccessible and
+$Q$ is $\Omega$-cc of size $\le\Omega$. Consequently there are at most
+$\Omega$ maximal antichains of $Q$. In $W$ we may thus list all the
+maximal antichains of $j_0(Q)$ belonging to $M[\widehat G]$ in length
+$\Omega$, since $j(\Omega)<\Omega^+$ in $V$. Each is contained in some
+$j_0(Q_t)$ by the internal $j(\Omega)$-cc and regularity, and
+$\sup j\im\Omega=j(\Omega)$.
+
+We adapt the proof of E, Lemma 2.9 using initial restrictions, so
+binary infima of arbitrary compatible pairs in an iteration are
+unnecessary. For $H_t=H\cap Q_t$ put $m_t=\inf j_0\im H_t$.
+The image set is directed of size $<\Omega$ and belongs to
+$M[\widehat G]$ by closure. The coordinatewise construction gives
+$m_t\res j(s)=m_s$ up to equivalence for $s<t$, since restriction
+carries $H_t$ onto $H_s$.
+
+Choose increasing cofinal cuts $t_\gamma$ for the listed antichains.
+Construct decreasing $q_\gamma\in j_0(Q_{t_\gamma})$ below
+$m_{t_\gamma}$ meeting the $\gamma$-th antichain. At stage $\gamma$
+append to each earlier $q_\xi$ the tail of $m_{t_\gamma}$ beyond
+$j(t_\xi)$. By coherence these are valid conditions below $m_{t_\gamma}$
+and form a descending chain. Indeed for $\xi<\eta<\gamma$ the condition
+$q_\eta$ extends $q_\xi$ and is below $m_{t_\eta}$. This chain belongs
+to $M[\widehat G]$ by closure. Take a lower bound there by
+$\Omega$-closure, or just $m_{t_\gamma}$ for $\gamma=0$, and refine
+in that cut to meet the antichain by regularity of the cut.
+The resulting filter $\widehat H$ is generic over $M[\widehat G]$ and
+contains $j_0\im H$. Thus the tower lifts in $W$ to
+$j^*:W\to N=M[\widehat G*\widehat H]$.
+
+\step{The short extender.}
+Since $\Omega$ remains inaccessible, closure gives
+$V_\Omega^W\subseteq M[\widehat G]\subseteq N$. Put
+$\lambda=(2^\theta)^+=\theta^{++}<\Omega$. By (i),
+$|V_{\theta+2}|=\lambda$ in both $W$ and $N$. Derive the
+$(\theta,\lambda)$-extender from $j^*$. This is a set in $W$ by
+using the ground tower on names for subsets of finite powers of
+$\theta$ and evaluating their images with the lifted generics.
+The factor map of the extender ultrapower into $N$ fixes all ordinals
+below $\lambda$. Its range contains $j^*(f)(\theta)$, where $f(\xi)$
+enumerates $V_{\xi+2}$ by its cardinal for $\xi<\theta$. Evaluating
+at ordinals below $\lambda$ puts every element of $V_{\theta+2}^W$
+in the range of the factor map. By induction on rank the map fixes
+each such element, proving (iii).
+\end{proof}
+\section*{7. The interleaved Radin forcing}
+
+Work in $W$ from Proposition~\ref{prop:prep}. We specify the inputs
+to the parametric construction in E, Section 6, pp.~23--25, and
+recall the parts of its definition used below. In the notation of E
+take, for Mahlo $\alpha<\beta$,
+\[
+  P(\alpha,\beta)=Q(\alpha,\beta)=\Col(\alpha^{+4},\beta),
+       \qquad \pi_{\alpha,\beta}=\mathrm{id}.
+\]
+Thus the guiding and the actual partial orders coincide. The extra
+forcings used later in E to obtain local saturation are absent here.
+
+\step{Guide hypotheses.}
+The poset has size $\beta$ by inaccessibility, and is
+$\alpha^{+4}$-closed, hence $(2^\alpha)^{++}$-closed by the preparation.
+For a normal ultrapower $i:W\to N$ at measurable $\beta$, it is
+computed correctly in $N$ by closure under $\beta$-sequences.
+Inside $N$, $P(\beta,i(\beta))$ has size $i(\beta)$ and at most
+$i(\beta^+)$ dense sets by GCH at $\beta$ and elementarity.
+Externally $|i(\beta^+)|\le(\beta^+)^\beta=\beta^+$, and this
+order is externally $\beta^+$-closed by closure of $N$. A descending
+construction of length $\beta^+$ meets the dense sets, with no bound
+needed at the end. This verifies all three hypotheses on p.~23 of E.
+
+\step{Sequence and repeat point.}
+Let $j:W\to M$ now denote the embedding by the extender of
+Proposition~\ref{prop:prep}(iii), $U$ its normal measure on $\theta$,
+$i:W\to N$ the ultrapower by $U$, and
+$i_2=i^{N}_{i(U)}\circ i$. Fix a guiding generic
+$g\subseteq P(\theta,i(\theta))^N$ over $N$ as above. Write
+$\lambda=(2^\theta)^+=\theta^{++}$. The pair is acceptable in E's
+sense. To see $[\lambda]^\theta\subseteq M$, note that a $\theta$-sequence
+below $\lambda$ is bounded, so can be coded using a surjection in $M$
+from $\theta^+$ onto a bound. Sequences of length $\theta$ below
+$\theta^+$ are available using codes by well-orders on $\theta$ and
+$V_{\theta+2}^W\subseteq M$.
+
+By E, Lemma 6.1 (Cummings), the pair constructs a measure sequence
+$z\in\mathcal U_\infty$ of length $\lambda$. Its first entry is $\theta$.
+The next entry is the family of guiding functions $H$ on a set of
+increasing pairs large for the iterated normal measure, taking values
+in $P(\alpha,\beta)$ at $(\alpha,\beta)$ and satisfying
+\[
+             i_2(H)(\theta,i(\theta))\in g .
+\]
+For $1<\xi<\lambda$ we have
+$z(\xi)=\{A\subseteq V_\theta:z\res\xi\in j(A)\}$. Choose
+$2<\nu<\lambda$ such that every set in $z(\nu)$ already occurs in
+some $z(\xi)$ for $1<\xi<\nu$. Otherwise each of $\lambda$ many
+indices introduces a new subset of $V_\theta$, impossible since
+$2^{|V_\theta|}=\theta^+<\lambda$. Set $w=z\res\nu$, still in $\mathcal U_\infty$.
+For any $w$-measure-one $A$ we have $A\in z(\nu)$ by applying the
+choice of $\nu$ to the complement. In particular $w\in j(A)$.
+
+\step{Conditions.}
+We use $\Rr_w$ of E with the above inputs. A condition has a finite
+increasing list of Mahlo points, starting at a fixed minimum and
+ending at $\theta$. After the first point each entry is either a pair
+$(b,p)$ with $p\in P(a,b)$ for the preceding point $a$, or a
+quadruple $(v,A,H,h)$ at $b=v(0)$ with $v\in\mathcal U_\infty$
+of length $>1$. The last entry is a quadruple with sequence $w$.
+Here $A\subset V_b$ above the preceding point is measure one for $v$.
+This means its ordinal part belongs to the underlying normal measure and $A$
+belongs to every higher measure. The function $H$ is in the guiding
+family of $v$, on $[A\cap b]^2$, and $h(\alpha)\in P(a,\alpha)$ for
+$\alpha\in A\cap b$. Use measure-one sets cut to allowed ordinals
+and sequences with first point above $a$, as in E. Sequences strictly
+below the top can be taken in $V_\theta$ by starting with the
+two-entry condition and its refinements.
+
+A pair fixes its predecessor. Below a quadruple one may insert
+allowed points from its measure-one set. At a new gap the leftmost
+collapse refines $h$ if the predecessor is unchanged, and otherwise
+refines $H$ on the new endpoints. A new quadruple must also restrict
+the old measure-one set and refine the corresponding two-variable
+function. Direct extensions shrink the sets and strengthen the functions
+and collapse conditions without adding points. We use the precise
+order of E, p.~24.
+
+\step{Facts used from E.}
+The generic list gives a club $C\subseteq\theta$ of ground Mahlo points
+(E, Lemma 6.4). A cone splits at a displayed quadruple into the
+lower cone and the remaining forcing starting at that point. Each
+displayed subsequent pair factors out the corresponding collapse cone
+(E, Lemma 6.3, or the order directly). With the identity projection
+we have the Prikry property by E, Theorem 6.5 (Cummings). Each
+sentence can be decided by direct extension.
+
+For a cone starting at $a$ the direct order has closure sufficient to
+make $(2^a)^+$ successive decisions. For the two-entry cone this is
+the direct closure on p.~24 of E. With more entries take the lower
+bounds in each fixed part of the list. In our case they are obtained
+by unions in the collapses and shrinking measure-one sets. In the
+guiding filter the union of a short decreasing sequence of its
+conditions is again in the filter. Indeed, the sequence belongs to the normal
+ultrapower by closure, and the dense set of conditions below its
+union or incompatible with a term must be met. Take a representing
+function and thin the domains by normality. Consequently the cone
+adds no subsets of $(2^a)^+$, even over a product factor of size
+$\le (2^a)^+$, as in E, Corollary 6.7. For the product version, code
+a name over the small factor by a subset of its product with $(2^a)^+$.
+
+\begin{lemma}\label{lem:lower}
+For a nontrivial sequence $v$ at $b$, a lower cone through $v$
+with fixed starting point and all inserted lower sequences of rank $<b$ has size at most $2^b=b^+$ and is
+$b$-centered.
+\end{lemma}
+\begin{proof}
+Fix a cone. The stem before the last quadruple has at most $b$
+possibilities, since the newly inserted lower data belong to $V_b$,
+with any previously specified sequences fixed. The top sequence
+is fixed and the other top data have at most $2^b$ possibilities.
+Record the stem and the class $[h]_{U_v}$ of the last one-variable
+function at the normal measure of $v$. With $a$ the last point of
+the stem, this class lies in $P(a,b)$ by correctness of the normal
+ultrapower, so there are at most $b$ codes.
+
+We give the compatibility argument also for the case of finitely
+many compatible last classes, as used in Section 8. Represent a
+common refinement of the classes by a function on a normal
+measure-one set. For the two-variable functions use a common
+refinement of their values in the guiding filter. This has a
+representative in the two-step ultrapower by a function on pairs,
+since the two successive normal seeds generate that ultrapower.
+The pointwise refinements hold on a set large for the iterated
+measure. Normal diagonal intersection gives a normal measure-one set
+$B$ all of whose increasing pairs are in this set. Take the intersection
+of the good first coordinates with the diagonal intersection of the
+corresponding good sections. Shrink further for the one-variable
+refinement and intersect the original measure-one sets. Restrict
+ordinals and first coordinates of sequences to $B$ and restrict the
+functions accordingly. This preserves all higher measures since
+they project to the same normal measure by the first coordinate.
+The resulting condition is a common extension. This proves the
+claim, refining the argument of E, Lemma 6.8 for this choice of guide.
+\end{proof}
+\section*{8. Regularity at the top}
+
+Here is a direct repeat-point argument for just the regularity needed
+below. It avoids transferring a measurability theorem between different
+versions of the forcing. We use Cummings' insertion at a repeat point
+\cite[Section 3.8]{cummings} and give the compatibility argument.
+
+\begin{lemma}\label{lem:top}
+For the sequence $w$ cut at the repeat point in Section 7, forcing
+with $\Rr_w$ below any fixed two-entry condition of Section 7
+preserves the regularity of $\theta$.
+\end{lemma}
+\begin{proof}
+Continue to write $j:W\to M$ for the extender embedding, $i:W\to N$
+for the ultrapower by $U$, and $k:N\to M$ for the factor map. Write
+$g$ for the guiding generic over $N$. The filter generated by $k\im g$
+is generic over $M$ for $P(\theta,j(\theta))^M$. Indeed, a dense open
+set $D$ in $M$ has the form $j(f)(a)=k(i(f))(a)$ for a finite tuple $a$
+below $\lambda=(\theta^{++})^M$. Indeed $M$ computes this cardinal
+correctly. By GCH it is the successor of $|\Pow(\theta)|$, and
+$V_{\theta+2}\subseteq M$ supplies codes for all well-orders of
+subsets of $\Pow(\theta)$ (encode pairs of subsets by a single subset).
+Also $k(\theta)=\theta$ by the choice of the normal seed, so
+$k((\theta^{++})^N)=\lambda$. In $N$, intersect all dense open sets
+of $P(\theta,i(\theta))^N$ of the form $i(f)(b)$ for tuples $b$ below
+$(\theta^{++})^N$ of the same length, ignoring undefined or inapplicable
+values. This is a dense set by the closure of that collapse in $N$.
+A condition in this intersection and in $g$ has its $k$-image in
+$D$ by elementarity applied to the universal assertion about tuples.
+The tuple $a$ need not be in the pointwise range of $k$.
+This also gives genericity below any member of the generated filter.
+
+For $r=\vec x^\frown\langle w,A,H,h\rangle$ put an extra copy of the
+top of $r$ at height $\theta$ in $j(r)$, obtaining
+\[
+  r^\dagger=r^\frown\langle j(w),B,J,d\rangle \ \le j(r).
+\]
+Here $B$ is $j(A)$ cut down to points strictly above $\theta$,
+$J$ is the corresponding restriction of $j(H)$, and
+$d(\beta)=j(H)(\theta,\beta)$ on its ordinal domain. This is legal since
+$w\in j(A)$ by the repeat point and $\theta\in j(A)$ by normal measure
+one. The lower data agree with their images below $\theta$.
+As usual we restrict to conditions using lower sequences of rank
+below $\theta$. The lower cone is the same in $W$ and $M$ by
+$V_{\theta+2}^W\subseteq M$, $w\in M$ and $w\in j(\mathcal U_\infty\cap
+V_\theta)$. In detail, membership of the lower sequences uses only
+extenders and guides of size and rank below $\theta$, and the top tests
+use the fixed entries of $w$ on subsets of $V_\theta$.
+
+Let $T_r$ denote the upper condition, starting with $\langle\theta\rangle$
+and ending with $\langle j(w),B,J,d\rangle$. Its class $[d]_{j(U)}$ belongs
+to $k\im g$. The guide correctness property inside $M$ identifies
+its class poset with $P(\theta,j(\theta))^M$. Also $r\le p$ implies
+$T_r\le T_p$ even if the lower stem grows, since $\theta\in j(A_r)$
+and the top two-variable functions refine pointwise. To see the claim
+about the class, write $i_2=i^{N}_{i(U)}\circ i$ for the
+two-step ultrapower in $W$ and put $F(\alpha)=i(H)(\alpha,\theta)$
+on its natural domain. Then
+\[
+ [d]_{j(U)}
+ =j(i(H))(\theta,j(\theta))
+ =j(F)(\theta)=k(i(F)(\theta))
+ =k\big(i_2(H)(\theta,i(\theta))\big).
+\]
+The first and last equalities use the definability of the ultrapower
+operation from the measure. The last argument of $k$ belongs to $g$ by
+the definition of the guiding functions.
+
+Suppose $p$ forces a cofinal $\dot f:\eta\to\theta$ with $\eta<\theta$.
+In $M$ the cone below $p^\dagger$ factors as
+\[
+    (\Rr_w\res p)\times(\Rr_{j(w)}\res T_p).
+\]
+This follows directly by splitting at the inserted quadruple. The lower
+factor has size at most $2^\theta$ in $M$. The product forces
+$j(\dot f)(\xi)\ge\theta$ for some $\xi<\eta$. In the upper forcing
+one can therefore name a pair $(q,\xi)$ with $q\le p$ in the lower
+factor forcing this inequality after the upper generic is given.
+Below every direct refinement of $T_p$ a further direct refinement can
+decide such a pair. Indeed there are at most $2^\theta$ possibilities,
+and the upper forcing has the Prikry property and
+$(2^\theta)^{++}$-closed direct order here.
+
+The classes of the last $h$-functions of these deciding direct
+refinements are dense below the class for $T_p$. To realize any stronger
+class first choose a representative and shrink the ordinal domain to
+where it refines the old function, then make the deciding direct
+refinement. Shrinking can always keep all higher measures by restricting
+the first coordinates to the same normal measure-one set. By genericity
+choose such a refinement $T$ whose class is in the filter generated by
+$k\im g$, and let $(q,\xi)$ be the decided pair. Thus $(q,T)$ forces
+$j(\dot f)(\xi)\ge\theta$ in $M$.
+
+In $W$ take $r\le q$ deciding $\dot f(\xi)=\alpha<\theta$. Now
+$r^\dagger=(r,T_r)\le j(r)$ forces $j(\dot f)(\xi)=\alpha$ in $M$.
+But $T_r$ and $T$ have compatible last classes, and their two-variable
+functions represent members of the same guiding filter. By the common
+refinement argument in Section 7 they are compatible in $M$. This
+contradiction proves the lemma.
+\end{proof}
+\section*{9. The final model}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use Proposition~\ref{prop:prep}, then force over $W$ with $\Rr_w$
+as above, below a fixed two-entry condition with first point $u_0$.
+Finally collapse $u_0$ to countable by $\Col(\omega,u_0)$. This last
+poset consists of finite maps and can be taken as a ground product
+factor. Regularity of $\theta$ follows from Lemma~\ref{lem:top} and
+the small size of this last collapse.
+
+\step{Factorization at consecutive points.}
+Let $u<v$ be successive points of the generic club $C$. Until explicitly
+taking final cardinalities, all successor symbols in this calculation
+are in $W$. Noninitial limit points of $C$ are represented by quadruples.
+Indeed a pair fixes its predecessor, and below a quadruple further
+points may be inserted arbitrarily high below its cardinal by the
+measure-one requirement. A successor point is finitely many successor
+steps from a limit point or the minimum. Take a condition in the generic
+displaying that finite block through $u$ and the point $v$, possible
+by directedness. Splitting as in Section 7, the relevant cone, including
+the bottom collapse, is a product
+\[
+             F_u \ \times\ D_{u,v}\ \times\ T_v .
+\]
+Here $F_u$ is the lower factor through $u$, $D_{u,v}$ is a cone of
+$\Col(u^{+4},v)$, and $T_v$ is the upper factor starting at $v$.
+If $u$ is a limit point then $F_u$ is $u$-centered of size $\le u^+$
+by Lemma~\ref{lem:lower}, including the bottom factor by recording
+its exact condition. If $u$ is the minimum or a successor point then
+$|F_u|\le u$ by the finite product description. In every case
+$F_u$ is $u$-centered of size $\le u^+$. The first two factors
+together have size $\le v$, so the last adds no subsets of $v^{++}$
+over their extension by Section 7.
+
+\step{The four successors after each point.}
+Force with $D_{u,v}$ first. It adds no subsets of $u^{+3}$ or shorter
+sequences of ordinals, preserves $u^{+4}$ and makes $|v|=u^{+4}$.
+Thus the ideals at $u^+,u^{++},u^{+3}$ persist and the ideal at
+$u^{+4}$ is supplied by Proposition~\ref{prop:prep}(ii). In each
+of these four cases the ground predecessor $m$ still satisfies
+$2^m=m^+$. The ground $F_u$ remains $m$-centered, so
+Lemma~\ref{lem:preserve} applies, including the case $m=u$ when $u$
+has been collapsed by $F_u$ at the minimum or at a successor point. The upper factor adds no relevant subsets
+or sequences, since subsets of the four cardinals and sequences
+of at most their own length of such subsets can be coded below
+$v^{++}$. In particular the four ground successors are still
+successive cardinals above $|u|$, and each has a centered ideal
+of the required kind.
+
+\step{Exhaustion and GCH.}
+The first point has final size $\aleph_0$. Each successor point
+$v$ has final size $u^{+4}$ for its predecessor $u$, and each limit
+point remains a cardinal by the unboundedly many preserved successors
+below it. This exhausts the infinite cardinals below $\theta$ without
+assuming regularity of any limit point of $C$.
+
+For $m=u,u^+,u^{++},u^{+3}$, reorder the product to take $F_u$ first.
+It is $u^+$-cc, so every nice name for a subset of $m$ has size at
+most $m$. In $W$ there are at most
+\[
+             (u^+)^m\le (2^m)^m=2^m=m^+
+\]
+such names. The gap forcing adds no subsets of $m$ over this extension.
+Indeed, in the other order an $F_u$-name for such a subset is coded by a
+subset of $m\times F_u$ of ground ambient size at most $u^{+3}$,
+so it is already in $W$. The upper factor adds none either.
+Consequently $2^{|m|}=m^+$ in the final model. This also covers
+$u^{+4}$, since $|v|=u^{+4}$ and the same calculation with starting
+point $v$ gives $2^{|v|}=v^+$. There is always a next point since
+$C$ is unbounded. Thus GCH holds below $\theta$.
+Also $\theta$ is a regular limit of these cardinals and
+is now strongly inaccessible.
+
+Take the least inaccessible $\rho\le\theta$ in the final model.
+Then $V_\rho$ satisfies ZFC and GCH and has no weakly inaccessible
+cardinal. All the ideal and labeling witnesses at successor cardinals
+below $\rho$ belong to $V_\rho$ by their ranks. Lemma~\ref{lem:function}
+gives (1) at every infinite predecessor there. Applying
+Theorem~\ref{th:graph} internally gives $\GI$ for all graphs in this
+model. Together with Komj\'ath's consistency theorem this proves the
+assertion.
+\end{proof}
+\section*{Proof files and attribution}
+\href{\repo}{The GitHub repository for this paper} contains the source,
+Lean modules and scripts for checking the document and the formalized
+statements. The Lean proof covers the graph reduction, including
+the countable and singular cases, and the step from linked ideals
+to the function colorings. In particular \texttt{Galvin.of\_ideals}
+takes the cardinal arithmetic, the absence of smaller inaccessible
+cardinals and the existence of the stated ideals as hypotheses, with
+an explicit bound on the chromatic number. The forcing construction,
+the model argument and the consistency results are written proofs.
+The Lean files do not certify the existence of the model.
+
+\smallskip\noindent
+Javi Lopez used OpenAI Codex extensively in developing the argument,
+writing the manuscript, formalizing the graph reduction and checking
+the results. Claude also reviewed the manuscript. The cited consistency
+theorem of Komj\'ath supplies the negative direction.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/739}{Erd\H os Problem 739}.
+\bibitem{cummings}
+J.~Cummings, \emph{A model in which GCH holds at successors but fails
+at limits}, Trans.~Amer.~Math.~Soc. \textbf{329} (1992), 1--39.
+\href{https://doi.org/10.1090/S0002-9947-1992-1041044-9}{DOI},
+\href{https://www.math.cmu.edu/users/jcumming/papers/paper1.pdf}{author's text}.
+\bibitem{dot}
+DotCSV, \emph{A consistency theorem for triangle-free subgraphs of
+prescribed chromatic number}, 18 December 2026,
+\href{https://erdosproblemaday.com/submission/rrzjvv}{submission on problem 1175},
+Section 7.
+\bibitem{dense}
+M.~Eskew and Y.~Hayut, \emph{Dense ideals},
+\href{https://arxiv.org/abs/2410.14359}{arXiv:2410.14359}, Section 7.5.
+\bibitem{eskew}
+M.~Eskew, \emph{Local saturation and square everywhere},
+\href{https://arxiv.org/abs/1901.02821v4}{arXiv:1901.02821v4},
+Sections 2, 4--6.
+\bibitem{fl}
+M.~Foreman and R.~Laver, \emph{Some downwards transfer properties
+for $\aleph_2$}, Adv.~Math. \textbf{67} (1988), 230--238.
+\href{https://doi.org/10.1016/0001-8708(88)90041-2}{DOI}.
+\bibitem{foreman}
+M.~Foreman, \emph{Forbidden intervals}, J.~Symbolic Logic \textbf{74}
+(2009), 1081--1099.
+\href{https://doi.org/10.2178/jsl/1254748681}{DOI}.
+See also P.~Matet's review, \href{https://zbmath.org/1191.03033}{Zbl 1191.03033}.
+\bibitem{galvin}
+F.~Galvin, \emph{Chromatic numbers of subgraphs}, Period.~Math.~Hungar.
+\textbf{4} (1973), 117--119.
+\bibitem{komjath}
+P.~Komj\'ath, \emph{Consistency results on infinite graphs},
+Israel J.~Math. \textbf{61} (1988), 285--294.
+\href{https://doi.org/10.1007/BF02772573}{DOI}.
+See also I.~Tomescu's review, \href{https://zbmath.org/0668.05031}{Zbl 0668.05031}.
+\bibitem{shelah}
+S.~Shelah, \emph{Incompactness for chromatic numbers of graphs},
+in \emph{A tribute to Paul Erd\H os}, Cambridge University Press (1990),
+361--371. \href{https://shelah.logic.at/papers/347/}{Sh:347}.
+\bibitem{tsu}
+K.~Tsukuura, \emph{Prikry-type forcings after collapsing a huge cardinal},
+\href{https://arxiv.org/abs/2207.04665}{arXiv:2207.04665}, Sections 1 and 6.
+\bibitem{yu1}
+Y.~Yu, \emph{Galvin's chromatic subgraph problem (Erd\H os problem 739):
+disjoint witnesses for singular targets}, 1 December 2026.
+\href{https://doi.org/10.5281/zenodo.24733752}{Zenodo 24733752}.
+\bibitem{yu2}
+Y.~Yu, \emph{Erd\H os problem 739: disjoint subgraphs at a singular
+chromatic target}, 3 December 2026.
+\href{https://doi.org/10.5281/zenodo.24803117}{Zenodo 24803117}.
+\end{thebibliography}
+\end{document}
