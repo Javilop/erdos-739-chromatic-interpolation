@@ -3,7 +3,14 @@ Formal Conjectures, copyright 2025 The Formal Conjectures Authors.
 Source at the revision consulted on 22 December 2026
 https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
 
-The copied definition is licensed under Apache License 2.0, supplied as
-LICENSE-APACHE. The module header identifies the modification. No theorem
-or proof from the problem file is used. Original proof code and scripts
-are licensed under the MIT license at the repository root.
+Bridge.lean incorporates the same definition, renamed fcChromaticCardinal, and
+the statement of Erdos739.erdos_739 from FormalConjectures/ErdosProblems/739.lean,
+copyright 2025-2026 The Formal Conjectures Authors, at the revision
+https://github.com/google-deepmind/formal-conjectures/tree/e86fe5e8baea92df5a106dfd3720eb995041f626
+Both source files are byte-identical at the two revisions. ci/fc.py checks the
+copied text against the second revision.
+
+The copied definition and statement are licensed under Apache License 2.0,
+supplied as LICENSE-APACHE. The module headers identify the modifications. No
+proof from Formal Conjectures is used. Original proof code and scripts are
+licensed under the MIT license at the repository root.

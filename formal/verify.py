@@ -8,7 +8,37 @@ import sys
 environment = dict(os.environ, LEAN_NUM_THREADS="1")
 from collections import Counter
 
-reports = {'Compact': ['compactness', 'countableStep'],
+reports = {'Bridge': ['copy_is_fc',
+            'bridge',
+            'fc_of_globalFinalModel',
+            'no_inacc_false',
+            'theta_le_univ',
+            'top_chromatic',
+            'uncovered'],
+ 'Centered': ['centered_linked',
+              'eh_of_chromatic',
+              'chromatic_of_eh',
+              'eh_iff_chromatic',
+              'lemma5'],
+ 'Compact': ['compactness', 'countableStep'],
+ 'Final': ['sharpStep',
+           'sharpSpanning',
+           'sharpInterpolation',
+           'decompose_of_noWeak',
+           'theorem4',
+           'inaccessible_of_weak',
+           'FinalModel.theorem4Hyp',
+           'gi_of_finalModel',
+           'gi_of_globalFinalModel',
+           'not_globalFinalModel_succ',
+           'gi_of_display1',
+           'eq_aleph_nat_of_lt_aleph_omega',
+           'below_aleph_omega_succ_succ',
+           'gi_upto_aleph_omega_succ'],
+ 'Foreman': ['foreman_centered',
+             'ForemanModel.finalModel',
+             'gi_of_foremanModel',
+             'gi_of_foreman_global'],
  'Galvin': ['spanning_eq', 'predecessor', 'step', 'spanning', 'interpolation'],
  'ModelStep': ['ideal_linked', 'limit_arithmetic', 'of_ideals'],
  'Palette': ['earlier',
@@ -27,9 +57,48 @@ reports = {'Compact': ['compactness', 'countableStep'],
               'one_coordinate',
               'targetSingular'],
  'Split': ['mono', 'zone_le', 'option_bound', 'byClass', 'split', 'glue']}
-controls = {'Compact': [('countableStep',
+controls = {'Bridge': [('copy_is_fc',
+             'G.chromaticCardinal = fcChromaticCardinal G',
+             'G.chromaticCardinal = fcChromaticCardinal G + 1'),
+            ('bridge', '(hinacc : ∀ c : Cardinal.{u}, ¬ c.IsInaccessible)', ''),
+            ('no_inacc_false', 'Cardinal.{u+1}', 'Cardinal.{u}')],
+ 'Centered': [('centered_linked',
+               '(h : CenteredIdeal κ) : LinkedIdeal κ',
+               '(h : LinkedIdeal κ) : CenteredIdeal κ'),
+              ('eh_of_chromatic',
+               '(h : (ehGraph κ μ).chromaticCardinal ≤ κ) : EH κ μ',
+               '(h : (ehGraph κ μ).chromaticCardinal ≤ Order.succ κ) : EH κ μ'),
+              ('chromatic_of_eh', '(hκ : κ.IsRegular) (h : EH κ μ)', '(h : EH κ μ)'),
+              ('lemma5',
+               '(ehGraph (Order.succ μ) μ).chromaticCardinal ≤ Order.succ μ :=',
+               '(ehGraph (Order.succ μ) μ).chromaticCardinal ≤ μ :=')],
+ 'Compact': [('countableStep',
               'H.chromaticCardinal = ℵ₀',
               'H.chromaticCardinal = 0')],
+ 'Final': [('sharpStep',
+            'H.chromaticCardinal < G.chromaticCardinal',
+            'H.chromaticCardinal < n'),
+           ('decompose_of_noWeak',
+            'c.IsSingular ∨ ∃ μ, c = Order.succ μ',
+            '∃ μ, c = Order.succ μ'),
+           ('theorem4',
+            '(h : Theorem4Hyp Θ) : GIBelow Θ',
+            '(h : Theorem4Hyp Θ) : GIBelow (Order.succ Θ)'),
+           ('inaccessible_of_weak', '(hg : BelowGCH θ) (hc : c < θ)', '(hc : c < θ)'),
+           ('gi_of_globalFinalModel',
+            '(h : GlobalFinalModel.{u}) : GI.{u}',
+            '(h : ∀ c : Cardinal.{u}, ¬ c.IsInaccessible) : GI.{u}'),
+           ('not_globalFinalModel_succ', '¬ GlobalFinalModel.{u+1}', '¬ GlobalFinalModel.{u}'),
+           ('gi_upto_aleph_omega_succ',
+            'GIBelow (Order.succ (Order.succ (ℵ_ ω : Cardinal.{u})))',
+            'GIBelow (Order.succ (Order.succ (Order.succ (ℵ_ ω : Cardinal.{u}))))'),
+           ('gi_upto_aleph_omega_succ',
+            '(hs : (ℵ_ ω : Cardinal.{u}).IsStrongLimit) :',
+            ':')],
+ 'Foreman': [('foreman_centered', '(hκ : ℵ₀ < κ) (h : ForemanIdeal κ)', '(h : ForemanIdeal κ)'),
+             ('gi_of_foreman_global',
+              '(noInacc : ∀ c : Cardinal.{u}, ¬ c.IsInaccessible)',
+              '')],
  'Galvin': [('spanning',
              'H.chromaticCardinal = n',
              'H.chromaticCardinal = Order.succ n'),
@@ -71,7 +140,7 @@ def check(text):
 
 def reject(source, name, old, new):
     # Only mutate inside this theorem. The error must be in the altered proof.
-    begin = source.index(f"theorem {name} ")
+    begin = re.search(rf"^theorem {re.escape(name)}(?![\w.])", source, re.M).start()
     finish = source.index("\n\n", begin)
     theorem = source[begin:finish]
     if theorem.count(old) != 1:
@@ -113,7 +182,7 @@ if found != wanted:
     sys.exit(f"Reports do not match. Missing {wanted - found}, extra {found - wanted}.")
 for module, names in reports.items():
     source = (tree / (module + ".lean")).read_text()
-    if re.findall(r"^theorem (\w+)", source, re.M) != names:
+    if re.findall(r"^theorem ([\w.]+)", source, re.M) != names:
         sys.exit(f"Report list must match {module}.")
     if re.search(r"\b(sorry|axiom|admit|native_decide|unsafe|run_tac)\b", source):
         sys.exit("Unexpected declaration or tactic in " + module)

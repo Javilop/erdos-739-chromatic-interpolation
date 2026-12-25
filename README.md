@@ -57,6 +57,20 @@ At the preparation cut before stage $m$, §6 verifies GCH at and above the regul
 
 For a singular limit $a$ let $\mu=\operatorname{cf}^V(a)$ and choose an increasing ground sequence of isolated endpoints $c_i$ cofinal in $a$, of length $\mu$. Each restriction to $c_i$ of a subset of $a$ can be coded by a ground name from the prefix up to $c_{i+1}$. There are fewer than $a$ choices for each such code by the prefix size bound and ground GCH. A sequence of these ordinal codes already belongs to the extension at a fixed earlier isolated endpoint $c$ with $\mu<c<a$, by closure of the tail. The prefix of size at most $c$ admits at most $a^{c\cdot\mu}\le(2^a)^a=a^+$ names for such sequences, counting in the ground model. Proposition 12 preserves the old successor at these limits. This proves GCH there as well and supplies the arithmetic used when importing the results of Eskew in §§7–9.
 
+## Formal layer for the forcing half
+
+The modules [Centered](formal/Centered.lean), [Final](formal/Final.lean), [Foreman](formal/Foreman.lean) and [Bridge](formal/Bridge.lean) formalize the step from the properties of the final model to GI. They do not formalize the forcing.
+
+**Proved in Lean.** For every infinite cardinal m, every graph of chromatic number m has subgraphs of every smaller infinite chromatic number, under the named hypothesis below. There is no bound on the number of vertices. The bounded form `gi_of_finalModel` covers graphs of chromatic number below θ, and `gi_of_globalFinalModel` covers all of them. The proof formalizes Lemma 5 with the paper's finite centering C(κ) and Theorem 4 without GCH (`lemma5`, `theorem4`).
+
+**Assumed.** The hypothesis is `FinalModel θ`, or its unbounded form `GlobalFinalModel`. It states GCH below θ, no inaccessible cardinal below θ and C(κ) at every uncountable successor κ below θ. Section 9 asserts these properties for $V_\rho$. They are fields of a Lean structure, not axioms, and no Lean proof shows that a model satisfies them. `ForemanModel θ` is an alternative hypothesis. It asks for Foreman's 2009 ideals together with GCH and no inaccessible cardinal below θ, and it implies `FinalModel θ`. GCH in Foreman's model is not asserted by the review cited in the paper.
+
+**Universe limit.** `not_globalFinalModel_succ` proves that `GlobalFinalModel` is refutable in every universe above the lowest, because `Cardinal.{u+1}` contains the inaccessible cardinal `univ.{u, u+1}`. The unbounded conclusion therefore holds only in the lowest universe, which is the universe interpreted by $V_\rho$.
+
+**Formal Conjectures.** `copy_is_fc` shows by `rfl` that the definition used here is the definition in Formal Conjectures. A workflow step compares the copied text with the files at Formal Conjectures commit [e86fe5e](https://github.com/google-deepmind/formal-conjectures/blob/e86fe5e8baea92df5a106dfd3720eb995041f626/FormalConjectures/ErdosProblems/739.lean). `fc_of_globalFinalModel` derives the verbatim statement of `erdos_739` from `GlobalFinalModel` in the same universe. **The strongest conclusion about Formal Conjectures checked in Lean is `erdos_739.{0}`, under the named hypothesis `FinalModel` in its global form `GlobalFinalModel.{0}`.** Above universe 0 the hypothesis is refutable (`no_inacc_false`), and the complete graph on `Cardinal.{u}` lies outside every admissible instance (`uncovered`).
+
+All 61 theorems in the ten modules use only `propext`, `Classical.choice` and `Quot.sound`. GitHub Actions builds them and checks their axioms, 33 altered statements and a fresh kernel replay, as described in the [Lean guide](formal/README.md).
+
 ## Reproduction
 
 Run these commands from the repository root with Python 3.10+, Poppler and either Tectonic or pdfLaTeX installed.
@@ -66,7 +80,7 @@ python3 -B checks/files.py
 bash checks/build.sh
 ```
 
-The first command checks the file manifest, bibliography and source references. The second extracts and checks text from both the supplied PDF and a new build in an isolated directory. Neither checks the mathematical deductions. [The Lean guide](formal/README.md) gives the build, replay and negative tests for the six proof modules.
+The first command checks the file manifest, bibliography and source references. The second extracts and checks text from both the supplied PDF and a new build in an isolated directory. Neither checks the mathematical deductions. [The Lean guide](formal/README.md) gives the build, replay and negative tests for the ten proof modules.
 
 ## Authorship and licenses
 

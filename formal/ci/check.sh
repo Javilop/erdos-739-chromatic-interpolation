@@ -7,7 +7,7 @@ test -n "$LEAN_PATH"
 export LEAN_PATH
 mkdir -p logs
 python3 -B -u verify.py 2>&1 | tee logs/axioms-and-controls.txt
-for name in ModelStep Galvin Compact Singular Split Palette; do
+for name in Bridge Foreman Final Centered ModelStep Galvin Compact Singular Split Palette; do
   leanchecker -v --fresh "$name" 2>&1 | tee "logs/kernel-$name.txt"
   grep -Fxq "replaying $name with --fresh" "logs/kernel-$name.txt"
   echo "Fresh kernel replay completed for $name including imports."

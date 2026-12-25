@@ -1,4 +1,4 @@
-import ModelStep
+import Bridge
 
 #print axioms Galvin.earlier
 #print axioms Galvin.initial
@@ -31,3 +31,33 @@ import ModelStep
 #print axioms Galvin.ideal_linked
 #print axioms Galvin.limit_arithmetic
 #print axioms Galvin.of_ideals
+#print axioms Galvin.centered_linked
+#print axioms Galvin.eh_of_chromatic
+#print axioms Galvin.chromatic_of_eh
+#print axioms Galvin.eh_iff_chromatic
+#print axioms Galvin.lemma5
+#print axioms Galvin.sharpStep
+#print axioms Galvin.sharpSpanning
+#print axioms Galvin.sharpInterpolation
+#print axioms Galvin.decompose_of_noWeak
+#print axioms Galvin.theorem4
+#print axioms Galvin.inaccessible_of_weak
+#print axioms Galvin.FinalModel.theorem4Hyp
+#print axioms Galvin.gi_of_finalModel
+#print axioms Galvin.gi_of_globalFinalModel
+#print axioms Galvin.not_globalFinalModel_succ
+#print axioms Galvin.gi_of_display1
+#print axioms Galvin.eq_aleph_nat_of_lt_aleph_omega
+#print axioms Galvin.below_aleph_omega_succ_succ
+#print axioms Galvin.gi_upto_aleph_omega_succ
+#print axioms Galvin.foreman_centered
+#print axioms Galvin.ForemanModel.finalModel
+#print axioms Galvin.gi_of_foremanModel
+#print axioms Galvin.gi_of_foreman_global
+#print axioms Galvin.copy_is_fc
+#print axioms Galvin.bridge
+#print axioms Galvin.fc_of_globalFinalModel
+#print axioms Galvin.no_inacc_false
+#print axioms Galvin.theta_le_univ
+#print axioms Galvin.top_chromatic
+#print axioms Galvin.uncovered

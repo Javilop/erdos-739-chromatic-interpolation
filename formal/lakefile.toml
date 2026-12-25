@@ -1,6 +1,6 @@
 name = "Palette"
 version = "1.0.0"
-defaultTargets = ["ModelStep"]
+defaultTargets = ["Bridge"]
 moreLeanArgs = ["-s65536", "-DwarningAsError=true"]
 
 [[require]]
@@ -25,3 +25,15 @@ name = "Galvin"
 
 [[lean_lib]]
 name = "ModelStep"
+
+[[lean_lib]]
+name = "Centered"
+
+[[lean_lib]]
+name = "Final"
+
+[[lean_lib]]
+name = "Foreman"
+
+[[lean_lib]]
+name = "Bridge"
