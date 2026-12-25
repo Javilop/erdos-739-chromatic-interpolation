@@ -5,7 +5,7 @@ import re
 import sys
 
 p = Path(__file__).resolve().parents[1]
-required = {"paper.pdf","paper.tex","README.md","CHECKING.md","VERIFICATION-GUIDE-96a4h8.md","LICENSE","LICENSE-DATA",
+required = {"paper.tex","README.md","CHECKING.md","VERIFICATION-GUIDE-96a4h8.md","LICENSE","LICENSE-DATA",
             ".github/workflows/check.yml","checks/build.sh","checks/files.py",
             "CITATION.cff", ".gitignore", "formal/README.md",
             "formal/ci/install-lean.sh", "formal/ci/check.sh", "formal/lakefile.toml",
@@ -36,6 +36,6 @@ if len(set(bib)) != len(bib) or set(cites) != set(bib):
     sys.exit("Unexpected bibliography")
 if r"\newcommand{\repo}{https://github.com/Javilop/erdos-739-chromatic-interpolation}" not in s or r"\href{\repo}" not in s:
     sys.exit("Missing project link")
-if not (p / "paper.pdf").read_bytes().startswith(b"%PDF-"):
-    sys.exit("Bad PDF header")
+if (p / "paper.pdf").exists():
+    sys.exit("paper.pdf is not tracked: CI builds it from paper.tex (artifact paper-pdf)")
 print(f"{len(seen)} hashes, {len(refs)} references and {len(bib)} citations checked.")

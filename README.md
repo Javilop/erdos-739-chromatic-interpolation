@@ -1,10 +1,27 @@
 # Chromatic interpolation for infinite graphs
 
-**Javi Lopez · 22 December 2026**
+**Javi Lopez · 22 December 2026 · v2, 25 December 2026**
 
-[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Forcing proof guide](CHECKING.md) · [Line-by-line verification guide](VERIFICATION-GUIDE-96a4h8.md) · [Lean guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions)
+[Paper v2 (PDF, CI artifact)](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/8f3ef3e254a035dcd7449636995900ebd494fb70/paper.pdf) · [Forcing proof guide](CHECKING.md) · [Line-by-line verification guide](VERIFICATION-GUIDE-96a4h8.md) · [Lean guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions)
 
 This paper proposes a relative independence result for [Galvin’s question, Erdős #739](https://www.erdosproblems.com/739). If a graph needs infinitely many colors, can we delete edges and vertices to obtain exactly any smaller infinite chromatic number? We may delete edges between retained vertices. The number of vertices is unrestricted.
+
+**Version 2.** After three AI review passes, [paper.tex](paper.tex) makes these changes:
+* Lemma 10 states the union form that Lemma 11 uses.
+* Proposition 12(i) asserts GCH at every cardinal of the prepared model $W$, with a proof in four cases.
+* §7 proves the closure of the direct order for Radin cones with any finite number of entries. Eskew states his Corollary 6.7 without proof, and §7 now derives it.
+* Lemma 14 derives the splitting at the inserted quadruple, which Eskew's Lemma 6.3 does not state, and explains why the lower cone is the same in $W$ and $M$.
+* Lemma 11 fixes the names of the lifted generics before defining its Boolean values.
+* Attributions: Lemma 6 to Foreman and Tsukuura (arXiv:2207.04665, Lemma 3.2), and Definition 7 and Lemma 11 to Foreman–Laver and Eskew's Lemma 4.2. §1 now states what Foreman's *Forbidden intervals* (2009) gives and what is new here, and Komjáth's *Subgraph chromatic number* (2002) is cited at Lemma 3.
+* The scope of the independence claim is stated as in [the formal layer](#formal-layer-for-the-forcing-half) below.
+
+A "Changes in v2" note at the end of the paper lists these changes. No statement is weakened and the numbering is unchanged.
+
+**Where the PDF is.** The authoritative PDF of v2 is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
+* The job compiles `paper.tex` with `checks/build.sh`, which fails on any LaTeX warning or unresolved reference, and prints the PDF's SHA-256 in its log.
+* Downloading an artifact needs a GitHub login. Artifacts expire after the repository's retention period, but `bash checks/build.sh` rebuilds the PDF at any time into `build/paper.pdf`.
+* So that no committed PDF can ever disagree with the source, the repository no longer tracks `paper.pdf`. It has been removed from `SHA256SUMS` and from the files required by `checks/files.py`.
+* The v1 PDF that EPAD reviewed remains at [commit 8f3ef3e](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/8f3ef3e254a035dcd7449636995900ebd494fb70/paper.pdf), its last commit, byte-identical to the file added in 65a0001.
 
 ## Result and scope
 
@@ -16,7 +33,7 @@ $$
 \operatorname{Con}(\mathsf{ZFC}+\mathsf{GCH}+\mathsf{GI}),
 $$
 
-where GI denotes this interpolation property for all graphs. [Komjáth’s 1988 theorem](https://doi.org/10.1007/BF02772573) supplies the opposite consistency direction. This is a joint model construction. It does not assert that GCH alone implies GI.
+where GI denotes this interpolation property for all graphs. [Komjáth’s 1988 theorem](https://doi.org/10.1007/BF02772573) supplies the opposite consistency direction. Together they say that Galvin’s statement is independent relative to a huge cardinal. This concerns the set-theoretic statement GI. For the universe-polymorphic statement in Formal Conjectures see [the formal layer](#formal-layer-for-the-forcing-half) below. This is a joint model construction. It does not assert that GCH alone implies GI.
 
 The paper gives the written argument. The Lean files prove the conditional graph theorem, with the hypotheses about ideals and cardinals in the statement. **The forcing construction and the relative consistency assertion are outside Lean.** A passing automated check has only the scope described below.
 
@@ -30,7 +47,7 @@ Section 2 implements that argument at all double successors and handles limits s
 
 ## Where the centered ideals come from
 
-[Chromatic interpolation for infinite graphs, §§3–9](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/65a0001d83c12549c24a6bf1b524be21952cc006/paper.pdf)
+[Chromatic interpolation for infinite graphs, §§3–9 (source, v2)](paper.tex)
 
 **Indexing the successors.** Start from ZFC + GCH + a huge cardinal. Proposition 12 (§6) gives the prepared model $W$. Fix consecutive points $u<v$ of the Radin club, both Mahlo in $W$ (§7, Eskew Lemma 6.4). Write $u_i=(u^{+i})^W$, with $u_0=u$. In §9 the cone factors as $F_u\times D_{u,v}\times T_v$. For the ideals take the gap factor $D_{u,v}$ first, then the lower factor $F_u$, then the upper factor $T_v$.
 
@@ -51,11 +68,10 @@ At the preparation cut before stage $m$, §6 verifies GCH at and above the regul
 
 ## Two details of the forcing argument
 
-**The Boolean value in Lemma 11.** Work in $V[G][F]$ with the quotient $D$. Fix well-orders for the antichains and choices in the tower construction. Use the resulting name for $\widehat K$ and put $\widehat F=j_0(\sigma)[\widehat K]$. This fixes the lifted generics as names before evaluating any subset of $\kappa$. For each $X\subseteq\kappa$ use a ground name $\dot X$ evaluating to $X$ under $G*F$ and take the Boolean value of $\kappa\in j(\dot X)^{\widehat G*\widehat F}$ in the quotient. If two names evaluate to the same $X$, a condition in $G*F$ forces their equality and its image belongs to the lifted generic. Thus the quotient forces their images equal. The zero fiber is the ideal. Only a set of names for subsets is involved.
+Earlier revisions of this README supplied two details that only the README and [CHECKING.md](CHECKING.md) contained. Version 2 of the paper now contains both.
 
-**Cardinal arithmetic before the final forcing.** The count in Proposition 12(i) extends to all infinite cardinals below $\Omega$ in $W$. Apply the construction with the image club. At a stage with base $b(a)$ the prefix has size at most $b(a)$, and the next endpoint $c(a)$ is inaccessible before that stage. The chain condition bounds the number of nice names for subsets of $b(a)$ by $c(a)$. The stage makes $c(a)=b(a)^+$ and the remaining tail is $c(a)$-closed. This includes isolated endpoints as bases. At a regular non-Mahlo limit $a$ the prefix through the earlier stages has size at most $a$, so ground GCH bounds the names for subsets of $a$ by $a^+$. The stage based at the old successor and the later tail add none.
-
-For a singular limit $a$ let $\mu=\operatorname{cf}^V(a)$ and choose an increasing ground sequence of isolated endpoints $c_i$ cofinal in $a$, of length $\mu$. Each restriction to $c_i$ of a subset of $a$ can be coded by a ground name from the prefix up to $c_{i+1}$. There are fewer than $a$ choices for each such code by the prefix size bound and ground GCH. A sequence of these ordinal codes already belongs to the extension at a fixed earlier isolated endpoint $c$ with $\mu<c<a$, by closure of the tail. The prefix of size at most $c$ admits at most $a^{c\cdot\mu}\le(2^a)^a=a^+$ names for such sequences, counting in the ground model. Proposition 12 preserves the old successor at these limits. This proves GCH there as well and supplies the arithmetic used when importing the results of Eskew in §§7–9.
+* **The Boolean value in Lemma 11.** The end of the proof of Lemma 11 fixes the names for the lifted generics $\widehat K$ and $\widehat F=j_0(\sigma)[\widehat K]$ before evaluating any subset of $\kappa$, and shows that $b_X$ does not depend on the ground name chosen for $X$.
+* **Cardinal arithmetic before the final forcing.** Proposition 12(i) asserts GCH at every cardinal of $W$, proved in four cases: the stage bases, regular and singular non-Mahlo limits, and cardinals from $\Omega$ on. §§7–9 use GCH in $W$ only at Mahlo cardinals and their first finitely many successors. Full GCH is needed because Eskew's §6 and Cummings' construction, which the paper imports, are carried out over a model of GCH.
 
 ## Formal layer for the forcing half
 
@@ -80,10 +96,10 @@ python3 -B checks/files.py
 bash checks/build.sh
 ```
 
-The first command checks the file manifest, bibliography and source references. The second extracts and checks text from both the supplied PDF and a new build in an isolated directory. Neither checks the mathematical deductions. [The Lean guide](formal/README.md) gives the build, replay and negative tests for the ten proof modules.
+The first command checks the file manifest, bibliography and source references, and fails if a `paper.pdf` is present. The second builds the article in an isolated directory, fails on any LaTeX warning or unresolved reference, checks the extracted text and copies the result to `build/paper.pdf`. Neither checks the mathematical deductions. [The Lean guide](formal/README.md) gives the build, replay and negative tests for the ten proof modules.
 
 ## Authorship and licenses
 
-Javi Lopez used OpenAI Codex extensively for research, proof development, review, programming, formalization and writing. Claude also reviewed the manuscript. Please identify the exact revision when citing the work.
+Javi Lopez used OpenAI Codex extensively for research, proof development, review, programming, formalization and writing. Claude also reviewed the manuscript and prepared v2 of the paper from three review passes. Please identify the exact revision when citing the work.
 
 The original code uses the [MIT license](LICENSE). The copied definition in Palette.lean retains its [Apache 2.0 terms](formal/LICENSE-APACHE) and [attribution](formal/NOTICE). The paper and original exposition are available under [CC BY 4.0](LICENSE-DATA).

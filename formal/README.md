@@ -1,6 +1,6 @@
 # Lean 4 verification of the graph theorem
 
-[Back to the paper](../paper.pdf) · [Statement of Erdős #739 in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/739.lean)
+[Back to the paper](../README.md) · [Statement of Erdős #739 in Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/739.lean)
 
 The final entry point is [Galvin.of_ideals](ModelStep.lean). Fix a cardinal θ. Assume GCH below θ, no inaccessible cardinal below θ and a linked ideal as defined there at every uncountable successor below θ. For each graph G of chromatic cardinal below θ and each infinite n smaller than that cardinal, the conclusion is
 

@@ -1,6 +1,6 @@
 # Checking the forcing argument for Erdős #739
 
-This guide concerns §§3–9 of Javi Lopez’s [*Chromatic interpolation for infinite graphs*](paper.pdf). Line numbers refer to the [submitted source](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/65a0001d83c12549c24a6bf1b524be21952cc006/paper.tex). The [later README](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/a3692615b178b2be3c3b1d5be5432f0297bf8f57/README.md) expands two details of the same proof. Both are included below. The [first review](https://erdosproblemaday.com/submission/96a4h8) checked the graph reduction and left the consistency construction open for review.
+This guide concerns §§3–9 of Javi Lopez’s [*Chromatic interpolation for infinite graphs*](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/8f3ef3e254a035dcd7449636995900ebd494fb70/paper.pdf) (version 1). Line numbers refer to the [submitted source](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/65a0001d83c12549c24a6bf1b524be21952cc006/paper.tex). The [later README](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/a3692615b178b2be3c3b1d5be5432f0297bf8f57/README.md) expands two details of the same proof. Both are included below. The [first review](https://erdosproblemaday.com/submission/96a4h8) checked the graph reduction and left the consistency construction open for review.
 
 OpenAI Codex (GPT-6) prepared this guide with input from a separate reading by Claude. It is an author-side check. The cited forcing theorems remain external inputs.
 
