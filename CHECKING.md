@@ -12,7 +12,7 @@ $$
 \operatorname{Con}(\mathsf{ZFC}+\mathsf{GCH}+\mathsf{GI}).
 $$
 
-Here $\mathsf{GI}$ allows deletion of edges as well as vertices and puts no bound on the number of vertices. [Komjáth, Theorem 1](https://doi.org/10.1007/BF02772573) supplies the negative consistency direction separately. His counterexample model fails GCH. Whether GCH alone implies $\mathsf{GI}$ remains a separate question.
+Here $\mathsf{GI}$ allows deletion of edges as well as vertices and puts no bound on the number of vertices. [Komjáth (1988)](https://doi.org/10.1007/BF02772573) supplies the negative consistency direction separately. His counterexample model fails GCH. Whether GCH alone implies $\mathsf{GI}$ remains a separate question.
 
 **For a first reading, start at [the lift](#lifting-the-top-tower).** It explains how to pass from the whole image iteration to a short extender without assuming that arbitrary compatible pairs in an iteration have infima. The other two places where a change of forcing matters are [the quotient](#the-quotient-in-lemma-11) and [the repeat point](#regularity-at-the-repeat-point).
 
@@ -24,7 +24,7 @@ Throughout, $p\le q$ means that $p$ is stronger. Closure at $\rho$ concerns sequ
 | --- | --- |
 | [Eskew, *Local saturation and square everywhere*, v4](https://arxiv.org/pdf/1901.02821v4), denoted by E | Lemma 2.4 gives Easton’s distributivity lemma. Lemma 2.7 gives the tower presentation of almost hugeness. Lemma 2.9 applies to the tree in Lemma 11. The lift in Proposition 12 requires the argument below. |
 | [E, pp. 23–25](https://arxiv.org/pdf/1901.02821v4#page=23) | Use the parametric measure-sequence theorem (Lemma 6.1), the order on p. 24, the factorization and club facts (Lemmas 6.3–6.4), and the Prikry property for the identity projection (Theorem 6.5). The product consequence of Corollary 6.7 is explained below. |
-| [Cummings, *A model in which GCH holds at successors but fails at limits*](https://www.math.cmu.edu/users/jcumming/papers/paper1.pdf) | Sections 3.1 and 3.4 are the background for E’s measure-sequence and Prikry theorems. [Section 3.8](https://www.math.cmu.edu/users/jcumming/papers/paper1.pdf#page=48) gives the repeat-point insertion. We check the insertion against **E’s order** and prove the regularity needed here. |
+| [Cummings, *A model in which GCH holds at successors but fails at limits*](https://www.math.cmu.edu/users/jcumming/papers/paper1.pdf) | Sections 3.1 and 3.4 are the background for E’s measure-sequence and Prikry theorems. [Section 3.8](https://www.math.cmu.edu/users/jcumming/papers/paper1.pdf#page=48) (author's preprint, p. 48; the journal pages are 1–39) gives the repeat-point insertion. We check the insertion against **E’s order** and prove the regularity needed here. |
 
 This guide takes E’s Lemma 6.1 and Theorem 6.5 as external theorems in the parametric form stated there. E refers to Cummings for the underlying arguments. The checks below concern the hypotheses and the use of these results in this proof.
 

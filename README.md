@@ -1,8 +1,8 @@
 # Chromatic interpolation for infinite graphs
 
-**Javi Lopez · 22 December 2026 · v2, 25 December 2026**
+**Javi Lopez · 22 December 2026 · v2.1, 25 December 2026**
 
-[Paper v2 (PDF, CI artifact)](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/8f3ef3e254a035dcd7449636995900ebd494fb70/paper.pdf) · [Forcing proof guide](CHECKING.md) · [Line-by-line verification guide](VERIFICATION-GUIDE-96a4h8.md) · [Lean guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions)
+[Paper v2.1 (PDF, CI artifact)](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/8f3ef3e254a035dcd7449636995900ebd494fb70/paper.pdf) · [Forcing proof guide](CHECKING.md) · [Line-by-line verification guide](VERIFICATION-GUIDE-96a4h8.md) · [Review notes](REVIEW-NOTES.md) · [Lean guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions)
 
 This paper proposes a relative independence result for [Galvin’s question, Erdős #739](https://www.erdosproblems.com/739). If a graph needs infinitely many colors, can we delete edges and vertices to obtain exactly any smaller infinite chromatic number? We may delete edges between retained vertices. The number of vertices is unrestricted.
 
@@ -17,7 +17,14 @@ This paper proposes a relative independence result for [Galvin’s question, Erd
 
 A "Changes in v2" note at the end of the paper lists these changes. No statement is weakened and the numbering is unchanged.
 
-**Where the PDF is.** The authoritative PDF of v2 is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
+**Version 2.1.** A hostile AI red-team pass found no error and three text defects. [REVIEW-NOTES.md](REVIEW-NOTES.md) records its attacks and rebuttals together with the two earlier review passes. Version 2.1 fixes the three defects:
+* **Prior art (§1).** If Foreman's 2009 model satisfies GCH, Theorem 1 follows from his theorem plus §2. No source we could consult asserts GCH for that model, and the full text was not accessible to us. §1 therefore states this conditionally and calls §2 the main new ingredient. Eskew and Hayut's dense ideals (their Theorem 56 and Proposition 57) give GCH and GI for graphs of chromatic number at most ℵ_{ω+1}. Dense normal ideals cannot exist at successors of singular cardinals, and that is where §§3–9 need centered ideals. Size-bounded results of Baumgartner and Todorcevic do not decide GI.
+* **Lean universes (proof-files section).** `Type 0` is read as $V_\rho$ and `Type n` as $V_{\kappa_n}$ for inaccessibles $\kappa_n>\rho$, which exist in the final model.
+* **Citation.** Eskew's paper is cited by its journal version, J. Math. Log. 20 (2020) 2050019.
+
+No mathematical statement changes. A line in the paper's "Changes in v2" note records version 2.1.
+
+**Where the PDF is.** The authoritative PDF of the current version is the `paper-pdf` artifact of the [check workflow](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml?query=branch%3Amain) run for the current commit.
 * The job compiles `paper.tex` with `checks/build.sh`, which fails on any LaTeX warning or unresolved reference, and prints the PDF's SHA-256 in its log.
 * Downloading an artifact needs a GitHub login. Artifacts expire after the repository's retention period, but `bash checks/build.sh` rebuilds the PDF at any time into `build/paper.pdf`.
 * So that no committed PDF can ever disagree with the source, the repository no longer tracks `paper.pdf`. It has been removed from `SHA256SUMS` and from the files required by `checks/files.py`.
@@ -34,6 +41,8 @@ $$
 $$
 
 where GI denotes this interpolation property for all graphs. [Komjáth’s 1988 theorem](https://doi.org/10.1007/BF02772573) supplies the opposite consistency direction. Together they say that Galvin’s statement is independent relative to a huge cardinal. This concerns the set-theoretic statement GI. For the universe-polymorphic statement in Formal Conjectures see [the formal layer](#formal-layer-for-the-forcing-half) below. This is a joint model construction. It does not assert that GCH alone implies GI.
+
+**Status on the problem list.** The Erdős problems database lists #739 as "not provable", which Komjáth's model establishes. If Theorem 1 is accepted, the honest update is "not provable" → "independent", relative to a huge cardinal. That is not a change to "solved". There is a precedent: #623 is listed as "independent", although its positive side needs a measurable cardinal, by Koepke's equiconsistency theorem (J. Symbolic Logic 49, 1984). Whether GCH alone implies GI, the question the problem page leaves open, remains open.
 
 The paper gives the written argument. The Lean files prove the conditional graph theorem, with the hypotheses about ideals and cardinals in the statement. **The forcing construction and the relative consistency assertion are outside Lean.** A passing automated check has only the scope described below.
 
@@ -79,9 +88,9 @@ The modules [Centered](formal/Centered.lean), [Final](formal/Final.lean), [Forem
 
 **Proved in Lean.** For every infinite cardinal m, every graph of chromatic number m has subgraphs of every smaller infinite chromatic number, under the named hypothesis below. There is no bound on the number of vertices. The bounded form `gi_of_finalModel` covers graphs of chromatic number below θ, and `gi_of_globalFinalModel` covers all of them. The proof formalizes Lemma 5 with the paper's finite centering C(κ) and Theorem 4 without GCH (`lemma5`, `theorem4`).
 
-**Assumed.** The hypothesis is `FinalModel θ`, or its unbounded form `GlobalFinalModel`. It states GCH below θ, no inaccessible cardinal below θ and C(κ) at every uncountable successor κ below θ. Section 9 asserts these properties for $V_\rho$. They are fields of a Lean structure, not axioms, and no Lean proof shows that a model satisfies them. `ForemanModel θ` is an alternative hypothesis. It asks for Foreman's 2009 ideals together with GCH and no inaccessible cardinal below θ, and it implies `FinalModel θ`. GCH in Foreman's model is not asserted by the review cited in the paper.
+**Assumed.** The hypothesis is `FinalModel θ`, or its unbounded form `GlobalFinalModel`. It states GCH below θ, no inaccessible cardinal below θ and C(κ) at every uncountable successor κ below θ. Section 9 asserts these properties for $V_\rho$. They are fields of a Lean structure, not axioms, and no Lean proof shows that a model satisfies them. `ForemanModel θ` is an alternative hypothesis. It asks for Foreman's 2009 ideals together with GCH and no inaccessible cardinal below θ, and it implies `FinalModel θ`. No source we could consult asserts GCH in Foreman's model. See [REVIEW-NOTES.md](REVIEW-NOTES.md).
 
-**Universe limit.** `not_globalFinalModel_succ` proves that `GlobalFinalModel` is refutable in every universe above the lowest, because `Cardinal.{u+1}` contains the inaccessible cardinal `univ.{u, u+1}`. The unbounded conclusion therefore holds only in the lowest universe, which is the universe interpreted by $V_\rho$.
+**Universe limit.** `not_globalFinalModel_succ` proves that `GlobalFinalModel` is refutable in every universe above the lowest, because `Cardinal.{u+1}` contains the inaccessible cardinal `univ.{u, u+1}`. The unbounded conclusion therefore holds only in the lowest universe, which is the universe interpreted by $V_\rho$. The paper reads `Type n` for $n\ge1$ as $V_{\kappa_n}$ for inaccessibles $\rho<\kappa_1<\kappa_2<\cdots$ of the final model, which exist by §6. Under this reading `erdos_739.{0}` holds there, and nothing is claimed above universe 0.
 
 **Formal Conjectures.** `copy_is_fc` shows by `rfl` that the definition used here is the definition in Formal Conjectures. A workflow step compares the copied text with the files at Formal Conjectures commit [e86fe5e](https://github.com/google-deepmind/formal-conjectures/blob/e86fe5e8baea92df5a106dfd3720eb995041f626/FormalConjectures/ErdosProblems/739.lean). `fc_of_globalFinalModel` derives the verbatim statement of `erdos_739` from `GlobalFinalModel` in the same universe. **The strongest conclusion about Formal Conjectures checked in Lean is `erdos_739.{0}`, under the named hypothesis `FinalModel` in its global form `GlobalFinalModel.{0}`.** Above universe 0 the hypothesis is refutable (`no_inacc_false`), and the complete graph on `Cardinal.{u}` lies outside every admissible instance (`uncovered`).
 
@@ -100,6 +109,6 @@ The first command checks the file manifest, bibliography and source references, 
 
 ## Authorship and licenses
 
-Javi Lopez used OpenAI Codex extensively for research, proof development, review, programming, formalization and writing. Claude also reviewed the manuscript and prepared v2 of the paper from three review passes. Please identify the exact revision when citing the work.
+Javi Lopez used OpenAI Codex extensively for research, proof development, review, programming, formalization and writing. Claude also reviewed the manuscript and prepared v2 and v2.1 of the paper from AI review passes. Please identify the exact revision when citing the work.
 
 The original code uses the [MIT license](LICENSE). The copied definition in Palette.lean retains its [Apache 2.0 terms](formal/LICENSE-APACHE) and [attribution](formal/NOTICE). The paper and original exposition are available under [CC BY 4.0](LICENSE-DATA).

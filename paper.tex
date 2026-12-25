@@ -44,7 +44,7 @@
 {\noindent\fontsize{21}{25}\selectfont\bfseries\color{ink}Chromatic interpolation for infinite graphs\par}
 \medskip
 {\noindent\sffamily Javi Lopez with OpenAI Codex \quad / \quad 22 December 2026;
-version 2, 25 December 2026\par}
+version 2.1, 25 December 2026\par}
 \medskip
 \begin{abstract}
 We give a relative consistency proof of a positive answer to Galvin's
@@ -88,7 +88,10 @@ one model. It does not settle whether GCH by itself implies $\GI$.
 In words, Galvin's statement is independent relative to a huge
 cardinal: if ZFC with GCH and a huge cardinal is consistent, then ZFC
 proves neither $\GI$ nor its negation. Komj\'ath's half uses no large
-cardinal. This concerns the set-theoretic statement $\GI$. The
+cardinal. The database of Erd\H os problems lists problem 739 as
+``not provable''. Theorem~\ref{th:main} would change this to
+``independent'', relative to a huge cardinal. This concerns the
+set-theoretic statement $\GI$. The
 statement \texttt{erdos\_739} in Formal Conjectures \cite{fc} is
 universe-polymorphic, and our model interprets only the lowest
 universe. The Lean files reach it only at universe~$0$, under a named
@@ -124,19 +127,49 @@ ideals that he stated without proof. Tsukuura \cite[Lemma 3.2]{tsu}
 proved it, and it is our Lemma~\ref{lem:preserve}.
 
 Theorem~\ref{th:graph} below also needs every singular cardinal to be
-a strong limit. The review asserts neither this nor GCH for Foreman's
-model. We therefore give the forcing argument in Sections~3--9, so that
-GCH and the ideals hold in the same model and no inference about the
-power function in a different forcing extension is needed. What is new
-there is the tree of collapses (Definition~\ref{def:tree}) with
-Lemmas~\ref{lem:tree}--\ref{lem:gap}, which give centered quotients
-across a prescribed gap; its use in Eskew's preparation
-(Proposition~\ref{prop:prep}); the centered lower cones and the
-regularity argument for the Cummings--Radin forcing
-(Lemmas~\ref{lem:lower} and~\ref{lem:top}); and the GCH calculation.
+a strong limit. Neither Matet's review nor the later accounts of the
+model by Tsukuura \cite{tsu} and by Eskew and Hayut \cite{dense}
+assert this, or GCH, for Foreman's model, and we do not rely on
+\cite{foreman} for it. If that model does satisfy GCH,
+Theorem~\ref{th:main} follows from the main theorem of
+\cite{foreman} as stated in Matet's review, Lemma~\ref{lem:function}
+and Theorem~\ref{th:graph}, after the cut at the least inaccessible
+cardinal made in Section~9. We therefore regard Section~2, the
+reduction of $\GI$ for graphs of any size to display (1) and
+strong-limit singulars, as the main new ingredient, and Sections~3--9
+as a self-contained construction in which GCH and the ideals are
+verified in one model.
+That construction adapts known tools. The tree of collapses
+(Definition~\ref{def:tree}) is a variant of the Foreman--Laver collapse,
+Lemma~\ref{lem:gap} follows E, Lemma~4.2, the preparation is E's, and the
+Radin forcing is Cummings' as presented in E, Section~6. What we add
+there is the centering of the quotient across a prescribed gap
+(Lemmas~\ref{lem:center}--\ref{lem:gap}), the centered lower cones
+(Lemma~\ref{lem:lower}), the regularity argument at a repeat point
+(Lemma~\ref{lem:top}) and the GCH calculation.
+
 Eskew and Hayut \cite[Theorem 73 and Corollary 74]{dense}
 compute function-graph colorings at finite indices below $\aleph_\omega$
-and derive reflection from dense ideals.
+and derive reflection from dense ideals. In the model of their
+Theorem~56 every successor of a regular cardinal carries a dense normal
+ideal, and by their Proposition~57 such ideals imply GCH. Dense ideals
+are centered, so Lemma~\ref{lem:function}, Proposition~\ref{prop:test}
+and Lemma~\ref{lem:limit} show that, after the same cut, their model
+already satisfies $\GI$ for graphs of chromatic number at most
+$\aleph_{\omega+1}$. As they note, for singular $\mu$ there is no
+$\mu^+$-dense normal ideal on $\mu^+$, so their theorem does not give
+(1) at singular $\mu$. They do not discuss Galvin's question.
+
+Results that bound the size of the subgraph do not decide $\GI$.
+Baumgartner \cite{baumgartner} obtained, consistently with GCH, a graph
+of size and chromatic number $\aleph_2$ all of whose subgraphs of size
+$\aleph_1$ are countably chromatic. Todorcevic \cite{todorcevic97}
+built in ZFC a graph of size $2^{\aleph_2}$ and uncountable chromatic
+number with no subgraph of size and chromatic number $\aleph_1$.
+Larson \cite{larson} calls Baumgartner's theorem a negative answer to
+Galvin's problem. That reading requires the subgraph to have size
+$\aleph_1$. In $\GI$ the subgraph may have as many vertices as the
+host, and Proposition~\ref{prop:test} produces spanning subgraphs.
 \section*{2. Interpolation without a bound on the number of vertices}
 
 \begin{proposition}\label{prop:test}
@@ -973,7 +1006,7 @@ we have the Prikry property by E, Theorem 6.5 (Cummings). Each
 sentence can be decided by direct extension.
 
 \step{Direct closure.}
-E proves on p.~24 that the direct order of a two-entry cone starting
+E asserts on p.~24 that the direct order of a two-entry cone starting
 at $a$ is $(2^a)^{++}$-closed, and states E, Corollary 6.7 without
 proof. Section~9 uses that corollary for cones with more entries, so
 we give the argument. Fix a cone whose first point is $a$, and let
@@ -1275,15 +1308,25 @@ that a model satisfies it. It is refutable in every universe above the
 lowest (\texttt{not\_globalFinalModel\_succ}), since each such universe
 contains an inaccessible cardinal. So the strongest conclusion about
 Formal Conjectures checked in Lean is \texttt{erdos\_739} at
-universe~$0$, under \texttt{GlobalFinalModel} at universe~$0$. The
+universe~$0$, under \texttt{GlobalFinalModel} at universe~$0$.
+To read this in the final model, interpret \texttt{Type 0} as $V_\rho$
+and \texttt{Type n} for $n\ge 1$ as $V_{\kappa_n}$, where
+$\rho<\kappa_1<\kappa_2<\cdots$ are inaccessible, as in the
+set-theoretic model of Lean's type theory \cite{carneiro}. Such
+$\kappa_n$ exist there, since by Section~6 $\Omega$ and the limit
+points of $C^*$ in $(\theta,\Omega)$ that are regular in $V$ remain
+inaccessible in $W$, and the final forcing has size $\theta^+$. In this
+interpretation \texttt{erdos\_739.\{0\}} holds, so its negation is not
+provable in Lean relative to the consistency of ZFC with GCH and a huge
+cardinal. Nothing is claimed for universes $u\ge 1$. The
 independence statement of Theorem~\ref{th:main} concerns the
 set-theoretic statement $\GI$.
 
 \smallskip\noindent
 Javi Lopez used OpenAI Codex extensively in developing the argument,
 writing the manuscript, formalizing the graph reduction and checking
-the results. Claude also reviewed the manuscript and prepared its
-second version from AI review passes. The cited consistency
+the results. Claude also reviewed the manuscript and prepared
+versions 2 and 2.1 from AI review passes. The cited consistency
 theorem of Komj\'ath supplies the negative direction.
 
 \section*{Changes in v2}
@@ -1318,11 +1361,31 @@ the Formal Conjectures statement is reached in Lean only at
 universe~$0$.
 \end{itemize}
 
+\step{Version 2.1.}
+Version~2.1, also dated 25 December 2026, answers a further AI
+red-team pass, summarized in \texttt{REVIEW-NOTES.md} in the
+repository. No mathematical statement changes. Section~1 now says what
+Theorem~\ref{th:main} adds to Foreman's 2009 theorem if his model
+satisfies GCH, which no source we could consult asserts, and what the
+dense ideals of Eskew and Hayut already give. It also explains why the
+size-bounded results of Baumgartner and Todorcevic do not decide $\GI$,
+and records the database status of problem 739. The section on proof
+files says how the higher Lean universes are interpreted. Eskew's paper
+is cited in its journal version, and Section~7 says that E asserts,
+rather than proves, the closure of the direct order of two-entry cones.
+
 \small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
+\bibitem{baumgartner}
+J.~E.~Baumgartner, \emph{Generic graph construction}, J.~Symbolic Logic
+\textbf{49} (1984), 234--240.
 \bibitem{bloom}
 T.~F.~Bloom, \href{https://www.erdosproblems.com/739}{Erd\H os Problem 739}.
+\bibitem{carneiro}
+M.~Carneiro, \emph{The type theory of Lean}, MSc thesis, Carnegie
+Mellon University (2019).
+\href{https://github.com/digama0/lean-type-theory/releases/download/v1.0/main.pdf}{Author's text}.
 \bibitem{cummings}
 J.~Cummings, \emph{A model in which GCH holds at successors but fails
 at limits}, Trans.~Amer.~Math.~Soc. \textbf{329} (1992), 1--39.
@@ -1335,11 +1398,14 @@ prescribed chromatic number}, 18 December 2026,
 Section 7.
 \bibitem{dense}
 M.~Eskew and Y.~Hayut, \emph{Dense ideals},
-\href{https://arxiv.org/abs/2410.14359}{arXiv:2410.14359}, Section 7.5.
+\href{https://arxiv.org/abs/2410.14359}{arXiv:2410.14359},
+Theorem 56, Proposition 57 and Section 7.5.
 \bibitem{eskew}
 M.~Eskew, \emph{Local saturation and square everywhere},
-\href{https://arxiv.org/abs/1901.02821v4}{arXiv:1901.02821v4},
-Sections 2, 4--6.
+J.~Math.~Log. \textbf{20} (2020), no.~3, 2050019.
+\href{https://doi.org/10.1142/S0219061320500191}{DOI}.
+Numbering as in \href{https://arxiv.org/abs/1901.02821v4}{arXiv:1901.02821v4}
+(24 April 2020), Sections 2, 4--6.
 \bibitem{fc}
 Google DeepMind, \emph{Formal Conjectures}, file
 \href{https://github.com/google-deepmind/formal-conjectures/blob/e86fe5e8baea92df5a106dfd3720eb995041f626/FormalConjectures/ErdosProblems/739.lean}{\texttt{ErdosProblems/739.lean}}
@@ -1368,10 +1434,18 @@ P.~Komj\'ath, \emph{Subgraph chromatic number}, in S.~Thomas (ed.),
 Math.~Theoret.~Comput.~Sci. \textbf{58}, Amer.~Math.~Soc., Providence,
 RI (2002), 99--106. \href{https://doi.org/10.1090/dimacs/058/08}{DOI}.
 See also M.~Weese's review, \href{https://zbmath.org/1023.03044}{Zbl 1023.03044}.
+\bibitem{larson}
+J.~A.~Larson, \emph{In memoriam: James Earl Baumgartner (1943--2011)},
+\href{https://arxiv.org/abs/1705.02219}{arXiv:1705.02219},
+section ``Chromatic number of graphs''.
 \bibitem{shelah}
 S.~Shelah, \emph{Incompactness for chromatic numbers of graphs},
 in \emph{A tribute to Paul Erd\H os}, Cambridge University Press (1990),
 361--371. \href{https://shelah.logic.at/papers/347/}{Sh:347}.
+\bibitem{todorcevic97}
+S.~Todorcevic, \emph{Comparing the continuum with the first two
+uncountable cardinals}, in \emph{Logic and Scientific Methods (Florence,
+1995)}, Synthese Lib.~\textbf{259}, Kluwer, Dordrecht (1997), 145--155.
 \bibitem{tsu}
 K.~Tsukuura, \emph{Prikry-type forcings after collapsing a huge cardinal},
 \href{https://arxiv.org/abs/2207.04665}{arXiv:2207.04665} (2022),
