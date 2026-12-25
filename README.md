@@ -2,7 +2,7 @@
 
 **Javi Lopez · 22 December 2026**
 
-[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Forcing proof guide](CHECKING.md) · [Lean guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions)
+[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Forcing proof guide](CHECKING.md) · [Line-by-line verification guide](VERIFICATION-GUIDE-96a4h8.md) · [Lean guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions)
 
 This paper proposes a relative independence result for [Galvin’s question, Erdős #739](https://www.erdosproblems.com/739). If a graph needs infinitely many colors, can we delete edges and vertices to obtain exactly any smaller infinite chromatic number? We may delete edges between retained vertices. The number of vertices is unrestricted.
 

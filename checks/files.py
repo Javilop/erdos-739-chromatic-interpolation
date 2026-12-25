@@ -5,7 +5,7 @@ import re
 import sys
 
 p = Path(__file__).resolve().parents[1]
-required = {"paper.pdf","paper.tex","README.md","CHECKING.md","LICENSE","LICENSE-DATA",
+required = {"paper.pdf","paper.tex","README.md","CHECKING.md","VERIFICATION-GUIDE-96a4h8.md","LICENSE","LICENSE-DATA",
             ".github/workflows/check.yml","checks/build.sh","checks/files.py",
             "CITATION.cff", ".gitignore", "formal/README.md",
             "formal/ci/install-lean.sh", "formal/ci/check.sh", "formal/lakefile.toml",
