@@ -181,7 +181,7 @@ Let $p_1,\dots,p_n\in D$ have one color, and put $p=\bigcup_kp_k$. Then $p\in j(
 
 Hence $\varrho(p)\in G*F$. ✓
 
-**(k) The ideal (lines 511–531).** Fix a well-order in $V[G][F]$ for the listing and the choices in E's proof of 2.9. Then $\widehat K$, and hence $j^*$, is definable from the $D$-generic, and $D$-names exist. For $X=\dot X^{G*F}$ put $b_X=\Vert\kappa\in j(\dot X)^{\widehat G*\widehat F}\Vert_{\mathrm{RO}(D)}$. Two names for the same $X$ are forced equal by a condition of $G*F$, and that condition lies in the lifted generic, so $b_X$ does not depend on the name. The map $X\mapsto b_X$ is a Boolean homomorphism:
+**(k) The ideal (lines 511–531).** **Clarification of 26 December 2026.** The listed antichains may depend on $\widehat G$. By E, Lemma 2.9 the quotient forces the existence of a target-generic filter containing $j_0[K]$. Apply the maximum principle to fix a $D$-name for such a $\widehat K$, and thus for the projected filter $\widehat F$. The set of names needed for this assertion is described in [Check 2](SECOND-READ-96a4h8.md#2-lemma-11-needs-two-projections-and-a-union-surviving-both). For $X=\dot X^{G*F}$ put $b_X=\Vert\kappa\in j(\dot X)^{\widehat G*\widehat F}\Vert_{\mathrm{RO}(D)}$. Two names for the same $X$ are forced equal by a condition of $G*F$, and the image of that condition lies in the lifted generic, so $b_X$ does not depend on the name. The map $X\mapsto b_X$ is a Boolean homomorphism:
 
 * complements: $j^*(\kappa\setminus X)=\lambda\setminus j^*(X)$;
 * joins of length $<\kappa$: the critical point is $\kappa$;

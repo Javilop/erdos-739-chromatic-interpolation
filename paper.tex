@@ -453,10 +453,13 @@ immediate children of the root of $R(d,l)^W$ having label $a$. A given
 old condition belongs to the generic filter of some copy, since it
 can be put in a fresh copy below any condition. This is a dense
 requirement for each old condition. For $a=d$ partition the $d$ copy
-indices into $d$ pieces of size $d$ at each root terminal type and
-each root child type. This displays $d$ copies of the whole tree
-with $<d$ support, so the same argument applies. Assigning a copy
-to each condition gives the desired cover, since same-copy conditions
+indices at each root terminal type and child type into $d$ blocks of
+size $d$. Reindexing the root indices within each block gives a copy
+of $R(d,l)^W$, leaving the subtrees unchanged. Each touched block
+contributes at least one to the root count, so fewer than $d$ blocks
+are touched. Adding an old condition in an untouched block keeps this
+count below $d$ and preserves the local bounds below the root.
+Assigning a copy to each condition gives the desired cover, since same-copy conditions
 agree on overlaps and their finite unions are legal already in $V$.
 
 For $p\in R(m,l)^V$ keep a record of all its terminals at nodes with
@@ -558,9 +561,10 @@ $<\kappa$ into $\Aa$, starting at the top, mapping the immediate
 successors onto the cone below the current value and taking a lower
 bound at a limit. Send a partial map to the image of its longest
 initial segment. The first missing coordinate permits any requested
-strengthening. The second factor is the final collapse, unchanged
-through $\Aa$ and $R(\delta,\lambda)$ by closure. Apply
-Lemma~\ref{lem:term} through $\Aa$ to the subtree. Its exponent
+strengthening. The second factor is the final collapse computed in
+$V[G]$. The iteration $\Aa*\dot R(\delta,\lambda)$ is $\kappa$-closed,
+so it adds no sequences of ordinals of length $<\kappa$ and leaves
+this poset unchanged. Apply Lemma~\ref{lem:term} through $\Aa$ to the subtree. Its exponent
 hypothesis holds in $V[G]$ by GCH at and above $\delta$, since
 $|\Pp|=\kappa<\delta$. We obtain a projection
 \[
@@ -608,11 +612,18 @@ the ambient poset in the intermediate model.
 In forcing with $D$ over $V[G][F]$, take the lifted embedding $j^*$ on
 $V[G][F]$ above. We first fix the lifted generics as names. A
 $D$-generic is a $j(\Pp)$-generic $\widehat G$ over $V$ projecting to
-$G*F$. In the proof of E, Lemma 2.9 fix in $V[G]$ well-orders of the
-listed antichains and of the sets of possible choices, and use the
-least choice at each step. This defines $\widehat K$ from $\widehat G$,
-hence gives $D$-names for $\widehat K$ and for
-$\widehat F=j_0(\sigma)[\widehat K]$. For $X\subseteq\kappa$ in
+$G*F$ and yielding $G*K$ under $\pi$. By E, Lemma 2.9, $D$ forces
+that some filter on $j_0(Q)$ meets every dense subset in
+$M[\widehat G]$ and contains $j_0\im K$. This is a set-sized assertion.
+Use a $j(\Pp)$-name in $M$ for the collection of dense subsets of
+$j(\dot Q)$ computed in the target extension. To name $j_0\im K$,
+use the ground set of pairs $(\tau,j(\tau))$ for the possible
+member names $\tau$ of the underlying set of $\dot Q$. Evaluate the
+first names by $G$ and the second by $\widehat G$. Keep the second
+values when the first belong to $K$. The maximum principle gives a
+$D$-name for one such $\widehat K$, hence also for the filter
+$\widehat F=j_0(\sigma)[\widehat K]$, using the image of a
+$\Pp$-name for $\sigma$. For $X\subseteq\kappa$ in
 $V[G][F]$ choose a ground $\Pp*\dot S$-name $\dot X$ with
 $\dot X^{G*F}=X$, from a fixed set of nice names, and put
 \[
@@ -881,11 +892,17 @@ $\sup j\im\Omega=j(\Omega)$.
 
 We adapt the proof of E, Lemma 2.9 using initial restrictions, so
 binary infima of arbitrary compatible pairs in an iteration are
-unnecessary. For $H_t=H\cap Q_t$ put $m_t=\inf j_0\im H_t$.
-The image set is directed of size $<\Omega$ and belongs to
-$M[\widehat G]$ by closure. The coordinatewise construction gives
-$m_t\res j(s)=m_s$ up to equivalence for $s<t$, since restriction
-carries $H_t$ onto $H_s$.
+unnecessary. The stage base at $\theta$ in the long iteration is
+$b(\theta)=\theta$, since $\theta$ is a Mahlo limit point of $j(X)$.
+Thus in $V[G]$ the tail $Q$ and its cuts $Q_t$ have directed infima
+for families of size $<\theta$, commuting with restriction as shown
+above. By elementarity the corresponding bound for $j_0(Q)$ and
+$j_0(Q_t)$ in $M[\widehat G]$ is $j_0(\theta)=\Omega$.
+For $H_t=H\cap Q_t$, the set $j_0\im H_t$ is directed, and a listing
+of length $<\Omega$ belongs to $M[\widehat G]$ by closure. Hence
+$m_t=\inf j_0\im H_t$ exists in $j_0(Q_t)$. For $s<t$ we have
+$m_t\res j(s)=m_s$ up to equivalence, since restriction carries
+$H_t$ onto $H_s$.
 
 Choose increasing cofinal cuts $t_\gamma$ for the listed antichains.
 Construct decreasing $q_\gamma\in j_0(Q_{t_\gamma})$ below
@@ -894,9 +911,10 @@ append to each earlier $q_\xi$ the tail of $m_{t_\gamma}$ beyond
 $j(t_\xi)$. By coherence these are valid conditions below $m_{t_\gamma}$
 and form a descending chain. Indeed for $\xi<\eta<\gamma$ the condition
 $q_\eta$ extends $q_\xi$ and is below $m_{t_\eta}$. This chain belongs
-to $M[\widehat G]$ by closure. Take a lower bound there by
-$\Omega$-closure, or just $m_{t_\gamma}$ for $\gamma=0$, and refine
-in that cut to meet the antichain by regularity of the cut.
+to $M[\widehat G]$ by closure. For $\gamma>0$ its infimum exists
+in that cut by the directed-infimum bound just proved. For $\gamma=0$
+take $m_{t_\gamma}$. In either case refine within the cut to meet the
+antichain by regularity of the cut.
 The resulting filter $\widehat H$ is generic over $M[\widehat G]$ and
 contains $j_0\im H$. Thus the tower lifts in $W$ to
 $j^*:W\to N=M[\widehat G*\widehat H]$.
@@ -909,12 +927,16 @@ $|V_{\theta+2}|=\lambda$ in both $W$ and $N$. Derive the
 $(\theta,\lambda)$-extender from $j^*$. This is a set in $W$ by
 using the ground tower on names for subsets of finite powers of
 $\theta$ and evaluating their images with the lifted generics.
-The factor map of the extender ultrapower into $N$ fixes all ordinals
-below $\lambda$. Its range contains $j^*(f)(\theta)$, where $f(\xi)$
+Let $k_E$ be the factor map of the extender ultrapower into $N$.
+Every ordinal $\xi<\lambda$ is in its range by the singleton seed
+$\{\xi\}$ and the unary projection. Thus $k_E$ fixes these ordinals
+by induction. Its range contains $j^*(f)(\theta)$, where $f(\xi)$
 enumerates $V_{\xi+2}$ by its cardinal for $\xi<\theta$. Evaluating
 at ordinals below $\lambda$ puts every element of $V_{\theta+2}^W$
-in the range of the factor map. By induction on rank the map fixes
-each such element, proving (iii).
+in the range. Induct on rank there. For $x=k_E(y)$, each $z\in x$
+is already fixed, so $z\in y$ by elementarity. Conversely, if $u\in y$
+then $k_E(u)\in x$ is fixed, so $u=k_E(u)\in x$ by injectivity.
+Thus $x=y$, proving (iii).
 \end{proof}
 \section*{7. The interleaved Radin forcing}
 
@@ -947,12 +969,16 @@ Proposition~\ref{prop:prep}(iii), $U$ its normal measure on $\theta$,
 $i:W\to N$ the ultrapower by $U$, and
 $i_2=i^{N}_{i(U)}\circ i$. Fix a guiding generic
 $g\subseteq P(\theta,i(\theta))^N$ over $N$ as above. Write
-$\lambda=(2^\theta)^+=\theta^{++}$. The pair is acceptable in E's
-sense. To see $[\lambda]^\theta\subseteq M$, note that a $\theta$-sequence
+$\lambda=(2^\theta)^+=\theta^{++}$. Each guiding function below is
+coded by its graph, a subset of $V_\theta$. Thus their family $G^*$
+in E satisfies $G^*\subseteq V_{\theta+1}$ and
+$G^*\in V_{\theta+2}^W\subseteq M$. The length bound
+$|\lambda|\le(2^\theta)^+$ holds with equality.
+To see $[\lambda]^\theta\subseteq M$, note that a $\theta$-sequence
 below $\lambda$ is bounded, so can be coded using a surjection in $M$
 from $\theta^+$ onto a bound. Sequences of length $\theta$ below
 $\theta^+$ are available using codes by well-orders on $\theta$ and
-$V_{\theta+2}^W\subseteq M$.
+$V_{\theta+2}^W\subseteq M$. Thus the pair is acceptable in E's sense.
 
 By E, Lemma 6.1 (Cummings), the pair constructs a measure sequence
 $z\in\mathcal U_\infty$ of length $\lambda$. Its first entry is $\theta$.
@@ -979,11 +1005,17 @@ $(b,p)$ with $p\in P(a,b)$ for the preceding point $a$, or a
 quadruple $(v,A,H,h)$ at $b=v(0)$ with $v\in\mathcal U_\infty$
 of length $>1$. The last entry is a quadruple with sequence $w$.
 Here $A\subset V_b$ above the preceding point is measure one for $v$.
-This means its ordinal part belongs to the underlying normal measure and $A$
-belongs to every higher measure. The function $H$ is in the guiding
-family of $v$, on $[A\cap b]^2$, and $h(\alpha)\in P(a,\alpha)$ for
-$\alpha\in A\cap b$. Use measure-one sets cut to allowed ordinals
-and sequences with first point above $a$, as in E. Sequences strictly
+Besides membership in each higher measure, E requires a function
+in $v(1)$ with domain $[B]^2$ for some $B\subseteq A\cap b$.
+This implies $A\cap b\in U_v$, the underlying normal measure.
+Conversely, if $A\cap b\in U_v$, normal diagonal intersection
+gives a measure-one $B\subseteq A\cap b$ whose increasing pairs
+lie in the domain of a guiding function. Restricting to those pairs
+leaves its value at the two normal seeds unchanged. In a condition
+the function $H$ itself is in $v(1)$ with domain $[A\cap b]^2$,
+and $h(\alpha)\in P(a,\alpha)$ for $\alpha\in A\cap b$.
+Use measure-one sets cut to allowed ordinals and sequences with
+first point above $a$, as in E. Sequences strictly
 below the top can be taken in $V_\theta$ by starting with the
 two-entry condition and its refinements.
 
@@ -1085,6 +1117,10 @@ refinement and intersect the original measure-one sets. Restrict
 ordinals and first coordinates of sequences to $B$ and restrict the
 functions accordingly. This preserves all higher measures since
 they project to the same normal measure by the first coordinate.
+For the new set $A'$, the common two-variable representative restricted
+to $[A'\cap b]^2$ still lies in $v(1)$ and witnesses the first
+measure-one requirement. Indeed the seed pair $(b,i(b))$ lies in
+$i_2([A'\cap b]^2)$ for the normal iterates at $b$.
 The resulting condition is a common extension. This proves the
 claim, refining the argument of E, Lemma 6.8 for this choice of guide.
 \end{proof}
@@ -1125,22 +1161,29 @@ top of $r$ at height $\theta$ in $j(r)$, obtaining
 \[
   r^\dagger=r^\frown\langle j(w),B,J,d\rangle \ \le j(r).
 \]
-Here $B$ is $j(A)$ cut down to points strictly above $\theta$,
-$J$ is the corresponding restriction of $j(H)$, and
-$d(\beta)=j(H)(\theta,\beta)$ on its ordinal domain. This is legal since
-$w\in j(A)$ by the repeat point and $\theta\in j(A)$ by normal measure
-one. The lower data agree with their images below $\theta$.
-As usual we restrict to conditions using lower sequences of rank
-below $\theta$. The lower cone is the same in $W$ and $M$ by
-$V_{\theta+2}^W\subseteq M$, $w\in M$ and $w\in j(\mathcal U_\infty\cap
-V_\theta)$. In detail, membership of the lower sequences uses only
-extenders and guides of size and rank below $\theta$, and the top tests
-use the fixed entries of $w$ on subsets of $V_\theta$. For a point
-$\kappa'<\theta$ the acceptable pairs witnessing membership in
-$\mathcal U_\infty$ lie in $V_\theta$, and acceptability and genericity
-are tested with functions on $\kappa'$, which also lie in
-$V_\theta\subseteq M$. Hence $\mathcal U_\infty\cap V_\theta$ is the
-same in $W$ and in $M$.
+Here $B$ keeps from $j(A)$ only ordinals above $\theta$ and
+sequences with first point above $\theta$. This preserves the
+normal measure and all higher measures of $j(w)$, since the latter
+project to the normal measure on the first coordinate. The restriction
+$J$ of $j(H)$ to $[B\cap j(\theta)]^2$ still belongs to $j(w)(1)$
+by the unchanged value at the two normal seeds inside $M$. Set
+$d(\beta)=j(H)(\theta,\beta)$ for $\beta\in B\cap j(\theta)$.
+For the inserted quadruple use E, p.~24, clause 4(b). The repeat
+point gives $w\in j(A)$, and $A\subseteq j(A)$ by rank. The
+predecessor is unchanged and $H,h$ agree with their images on old
+arguments. For the retained top use clause 4(a). Its predecessor
+is now $\theta$, and $\theta\in j(A)$ by normal measure one,
+so $d$ gives exactly the required values.
+
+For the lower cone put $Z=\mathcal U_\infty\cap V_\theta$. By
+elementarity $j(Z)=\mathcal U_\infty^M\cap V_{j(\theta)}^M$ and
+$j(Z)\cap V_\theta=Z$, since $j$ fixes $V_\theta$ pointwise.
+This gives agreement on all lower sequences under consideration.
+Separately, $Z$ is $w$-measure-one by E, p.~23, so the repeat
+point gives $w\in j(Z)$. The variable data at the top are coded
+by subsets of $V_\theta$ and tested against the fixed entries of
+$w$. Thus $V_{\theta+2}^W\subseteq M$ gives agreement on the lower
+cone and its order.
 
 Let $T_r$ denote the upper condition, starting with $\langle\theta\rangle$
 and ending with $\langle j(w),B,J,d\rangle$. Its class $[d]_{j(U)}$ belongs
@@ -1169,8 +1212,9 @@ In $M$ the cone below $p^\dagger$ factors as
 This is the case of E, Lemma 6.3 in which the displayed quadruple is
 followed directly by another quadruple. E states that lemma only when
 at least one pair follows the quadruple, so we derive this case from
-the order on p.~24 of E. By its clause 4(a) the quadruple at $\theta$
-remains a quadruple with the same sequence $w$ in every extension. A
+the order on p.~24 of E. Clause 3 excludes a pair at the old
+quadruple point $\theta$, and clause 4(a) retains the sequence $w$
+there, as clause 4(b) applies only to new points. A
 point inserted below $\theta$ comes from its measure-one set, and its
 data refer only to predecessors below $\theta$. A point inserted
 between $\theta$ and $j(\theta)$ comes from $B$, and its data refer
@@ -1182,9 +1226,12 @@ $j(\dot f)(\xi)\ge\theta$ for some $\xi<\eta$. In the upper forcing
 one can therefore name a pair $(q,\xi)$ with $q\le p$ in the lower
 factor forcing this inequality after the upper generic is given.
 Below every direct refinement of $T_p$ a further direct refinement can
-decide such a pair. Indeed there are at most $2^\theta$ possibilities,
-and the upper forcing has the Prikry property and
-$(2^\theta)^{++}$-closed direct order here.
+decide such a pair. Indeed there are at most $2^\theta$ possibilities.
+In $M$ apply the image of the Prikry property and of the direct
+closure assertion in Section~7 to $j(w)$ with first point $\theta$.
+The direct order here is $(2^\theta)^{++}$-closed in $M$. Decide
+successively whether the name equals each candidate and take a
+direct lower bound. It must decide the pair.
 
 The classes of the last $h$-functions of these deciding direct
 refinements are dense below the class for $T_p$. To realize any stronger
@@ -1374,6 +1421,13 @@ files says how the higher Lean universes are interpreted. Eskew's paper
 is cited in its journal version, and Section~7 says that E asserts,
 rather than proves, the closure of the direct order of two-entry cones.
 
+\step{Clarifications of 26 December 2026.}
+Following a further AI-assisted reading, Lemma~\ref{lem:gap} now
+chooses the lifted generics by the maximum principle and
+Proposition~\ref{prop:prep}(iii) specifies the directed infima in the
+image cuts. Sections~7 and~8 spell out the guide witnesses and the
+two order clauses at the inserted point. The statements and numbering
+are unchanged.
 \small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}

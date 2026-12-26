@@ -6,6 +6,8 @@
 
 This paper proposes a relative independence result for [Galvin’s question, Erdős #739](https://www.erdosproblems.com/739). If a graph needs infinitely many colors, can we delete edges and vertices to obtain exactly any smaller infinite chromatic number? We may delete edges between retained vertices. The number of vertices is unrestricted.
 
+**Clarifications of 26 December 2026.** [Five checks after the second reading](SECOND-READ-96a4h8.md) follows Lemmas 10, 11, 13 and 14 and Proposition 12(iii) in the accompanying source. The paper now specifies the use of the maximum principle for lifted generics and the directed-infimum bound for the top lift. The statements and numbering are unchanged.
+
 **Version 2.** After three AI review passes, [paper.tex](paper.tex) makes these changes:
 * Lemma 10 states the union form that Lemma 11 uses.
 * Proposition 12(i) asserts GCH at every cardinal of the prepared model $W$, with a proof in four cases.
