@@ -6,6 +6,10 @@
 
 This paper proposes a relative independence result for [Galvin’s question, Erdős #739](https://www.erdosproblems.com/739). If a graph needs infinitely many colors, can we delete edges and vertices to obtain exactly any smaller infinite chromatic number? We may delete edges between retained vertices. The number of vertices is unrestricted.
 
+**Three forcing checks, 27 December 2026.** [Read online](THREE-CHECKS.md) · [LaTeX source](THREE-CHECKS.tex) · [CI artifacts](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml). Page 1 checks the centered quotient in Lemma 11. Page 2 derives the extender of Proposition 12(iii) by lifting through one tree. Page 3 gives a shorter regularity argument for Lemma 14 with downward closed sets of upper conditions. All three are written arguments keyed to the unchanged article at `da706974`. I prepared the guide with OpenAI Codex (Astra). The internal AI checks do not constitute independent human verification. Lean checks the graph implication under model hypotheses. The forcing arguments here still require mathematical review.
+
+The `three-checks-pdf` artifact contains the supplement. To rebuild locally, run `pdflatex -no-shell-escape -halt-on-error THREE-CHECKS.tex` twice, or run `tectonic --untrusted THREE-CHECKS.tex`.
+
 **Clarifications of 26 December 2026.** [Five checks after the second reading](SECOND-READ-96a4h8.md) follows Lemmas 10, 11, 13 and 14 and Proposition 12(iii) in the accompanying source. The paper now specifies the use of the maximum principle for lifted generics and the directed-infimum bound for the top lift. The statements and numbering are unchanged.
 
 **Version 2.** After three AI review passes, [paper.tex](paper.tex) makes these changes:

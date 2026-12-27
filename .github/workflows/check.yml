@@ -26,6 +26,24 @@ jobs:
           name: paper-pdf
           path: build/paper.pdf
           if-no-files-found: error
+      - name: Compile the three-page forcing supplement
+        run: |
+          set -euo pipefail
+          for pass in 1 2; do
+            pdflatex -no-shell-escape -file-line-error -halt-on-error -interaction=nonstopmode -output-directory=build THREE-CHECKS.tex
+          done
+          test "$(pdfinfo build/THREE-CHECKS.pdf | awk '/^Pages:/ {print $2}')" = 3
+          pdftotext -layout build/THREE-CHECKS.pdf build/supplement.txt
+          for phrase in "Lemma 11" "Proposition 12(iii)" "Lemma 14" "proves regularity"; do
+            grep -Fq "$phrase" build/supplement.txt
+          done
+          sha256sum build/THREE-CHECKS.pdf
+      - name: Upload the compiled supplement
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: three-checks-pdf
+          path: build/THREE-CHECKS.pdf
+          if-no-files-found: error
   formal:
     name: Lean components, 61 axiom reports, FC text match and fresh replay
     runs-on: ubuntu-24.04
