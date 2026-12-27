@@ -1,5 +1,7 @@
 # Erdős 739 · Five checks after the second reading
 
+**Supplement of 27 December 2026** · [A direct union proof for Lemma 13](#a-direct-union-proof-for-lemma-13)
+
 For [EPAD 96a4h8](https://erdosproblemaday.com/submission/96a4h8), following the update of 26 December 2026. Line references use the [companion paper.tex][src] in this revision, with the clarifications of 26 December based on [61d8121](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/61d8121327d58f117780a492f890f3005555d062/paper.tex). The argument constructs a model of GCH and the **set-theoretic** interpolation statement GI from a model of GCH with a huge cardinal. The Lean implication for Formal Conjectures reaches universe zero only. The forcing construction is written mathematics.
 
 This guide takes as read Lemma 6, GCH in the prepared model and the direct closure calculation in Section 7. It does not use a conclusion about the continuum function in Foreman's model. E denotes [Eskew, *Local saturation and square everywhere*, version 4](https://arxiv.org/pdf/1901.02821v4). The page numbers below are those printed on that version.
@@ -87,3 +89,193 @@ This is an AI-assisted reading guide. It does not claim independent human verifi
 [insert]: ./paper.tex#L1159-L1205
 [finish]: ./paper.tex#L1207-L1252
 [end]: ./paper.tex#L1255-L1334
+
+## A direct union proof for Lemma 13
+
+This supplement to [Lemma 13](paper.tex#L1089-L1126) checks the finite
+compatibility step directly against [Eskew, version 4, p. 23](https://arxiv.org/pdf/1901.02821v4#page=23)
+and [the ordering on p. 24](https://arxiv.org/pdf/1901.02821v4#page=24).
+It avoids choosing a new representative of a common lower bound in the
+second ultrapower. Its scope is the particular guide made of collapses.
+
+**Local assertion.** Fix a nontrivial sequence $v$ at $b$ and a common stem ending at
+$a<b$. Consider finitely many conditions with precisely that stem and last
+entries $(v,A_j,H_j,h_j)$. Use the presentation of
+[Section 7](paper.tex#L943-L964) with $P=Q$, the identity projection and
+$P(\alpha,\beta)=\mathrm{Col}(\alpha^{+4},\beta)$. If the last classes
+$[h_j]_{U_v}$ have a common lower bound, then the conditions have a common
+direct extension with the very same stem.
+
+**What has to be checked.** Fix one acceptable pair constructing $v$.
+Let $U=U_v$ be its normal measure, $i$ the first normal ultrapower, $i_2$
+the two-step embedding and $g_v$ its guiding filter. In Eskew's notation
+these are $U,i_{0,1},i_{0,2},G$. Page 23 defines $v(1)=G^*$ by evaluation
+at $(b,i(b))$, using the identification of the class posets in the two
+ultrapowers. Here the identification also follows from correctness of
+the collapse by closure for the normal ultrapower, applied inside the
+first ultrapower at $i(b)$. The one-variable functions need no such
+filter membership. Page 24, (2)(b)–(e) and (3), requires the two domains
+to be $A\cap b$ and its increasing pairs. Clause (4)(a) of the order
+requires pointwise extension of both functions on the smaller domains
+because the predecessor $a$ does not change.
+
+**One-variable step.** In a collapse a finite compatible family has its
+literal union as a common extension. A common lower bound implies
+agreement wherever two maps are both defined, and a finite union
+satisfies the size bound. By Łoś's theorem there is $D\in U$ inside
+every $A_j\cap b$ on which the maps $h_j(\alpha)$ have such a union.
+
+**Two-variable step.** The values
+$u_j=i_2(H_j)(b,i(b))$ lie in $g_v$. Choose a common stronger member
+of this filter. It extends the union of the $u_j$, so that union itself
+belongs to $g_v$ by closure towards weaker conditions. In particular
+this argument does not assume that a generic filter is closed under
+arbitrary infima. Let $S$ consist of the increasing pairs where all
+$H_j$ are defined and their union is a collapse condition. Since the
+seed pair belongs to $i_2(S)$, for $U$-many $\alpha$ the section
+$S_\alpha$ is in $U$. Write $D_0$ for those good first coordinates.
+Normality now gives
+
+$$
+ B=D\cap D_0\cap
+ \{\beta<b:\ \beta\in S_\alpha\text{ for every }\alpha\in D_0\cap\beta\}
+ \ \in U .
+$$
+
+Thus every increasing pair in $B$ belongs to $S$. This last universal
+property is stronger than holding on a set of full product measure.
+
+**Recovering a condition.** In $\bigcap_j A_j$ keep ordinals in $B$ and
+sequences whose first coordinate belongs to $B$, obtaining $A$.
+The ordinal part is $B$. Each higher measure still contains $A$.
+Indeed its defining initial-segment seed has first coordinate $b$, and
+$b$ belongs to the image of $B$ under the embedding producing $v$.
+On $B$ use the pointwise union of the $h_j$, and on $[B]^2$ use the
+pointwise union $H$ of the $H_j$. Restriction to this domain preserves
+the seed evaluation, since $(b,i(b))\in i_2([B]^2)$. Consequently
+$i_2(H)(b,i(b))=\bigcup_j u_j\in g_v$. Hence $H\in v(1)$ and its
+domain also witnesses the first measure-one requirement of p. 23.
+All pointwise inequalities required by (4)(a) now hold. There are no
+insertions, so (4)(b) is not used.
+
+**Two applications.** Equal stem and equal last class suffice for the
+centering assertion. The number of codes is at most $b$ by the
+[stem and collapse count](paper.tex#L1094-L1102). The stronger compatible-class
+version is used [at the end of Lemma 14](paper.tex#L1236-L1251).
+There the calculation is internal to $M$. The one-variable classes are
+compatible because they are in the filter generated by the image of
+$g$. The two-variable values are in the guiding filter for $j(w)$ by
+legality of the upper conditions. These are separate uses of filters.
+
+This argument checks the local compatibility implication. It assumes
+the indicated guide and sequence exist. The preparation, construction
+of the sequence, and the decision step of Lemma 14 remain separate
+written arguments. This is an author-side clarification prepared by
+OpenAI Codex for Javi Lopez.
+
+## Three checks around the union proof
+
+Here are short ways to test the remaining steps in Checks 2, 3 and 5 above.
+The tower used in the preparation and the short extender used in the
+Radin argument are different embeddings.
+
+### Lemma 11. Why the colour is still good in the quotient
+
+Check the [four hypotheses of Eskew's Lemma 2.9](https://arxiv.org/pdf/1901.02821v4#page=5)
+at the **first** projection. The tower hypotheses are at
+[488–502](paper.tex#L488-L502), the chain condition and the restriction
+to old conditions at [529–544](paper.tex#L529-L544), and the cover by
+regular cuts and the two types of infima follow from
+[379–403](paper.tex#L379-L403) in the first extension. The projection
+uses the spare subtree with label $\kappa$ disjoint from the low
+restriction. The lift with the required containment is built in the
+extension by the larger generic.
+
+Here is a test of the [second projection and quotient](paper.tex#L554-L609).
+Take any finite same-colour family. Lemma 10 gives a ground condition
+by literal union. Test each projected coordinate of the union.
+
+| Coordinate | Why the union passes |
+| --- | --- |
+| Low tree $G$ | The restrictions have a common stronger member of the filter. This member extends their union, so the union lies in the filter. |
+| Intermediate $h$ if present | The raw root coordinate, before name evaluation, is recorded in the colour. It is identical throughout the family, so no preservation of unions by the nonlinear projection is needed. |
+| Final collapse $g$ if present | Its separate raw coordinate is recorded as well. The intervening closed iteration adds no short sequences changing the collapse. |
+| High tree $H$ | Evaluation commutes with finite agreeing unions by [Lemma 9](paper.tex#L405-L436). The same directedness and weakening argument as for $G$ applies. |
+
+At $\delta=\kappa$ omit both raw coordinates. In the other case each
+has at most $\delta$ ground possibilities, and the final collapse brings
+the number of colours down to $\kappa$. For [612–644](paper.tex#L612-L644)
+the order of operations matters. Choose **one** name for the lifted
+generic satisfying the set-sized requirements, before choosing $X$.
+Then take all Boolean values in the same completion. For
+$\gamma<\kappa$ the embedding fixes the length of a union indexed
+by $\gamma$, giving preservation of that join. Bounded sets have
+Boolean value zero. To label a positive value, choose a dense
+quotient condition below it and use its colour. A common refinement
+of finitely many such representatives witnesses that the intersection
+has positive Boolean value. No claim about joins of length $\kappa$
+is needed.
+
+### Proposition 12(iii). Check the extension across a new cut
+
+Use [the initial segment and closure](paper.tex#L873-L891) for the
+tower of target $\Omega$. The master condition construction uses
+the [directed infima of the tail](paper.tex#L721-L731) transported
+from size below $\theta$ to size below $\Omega$. The closure of
+$M[\widehat G]$ puts the relevant lists there. For $s<t$ the restriction of
+$H_t$ is $H_s$. One inclusion uses weakening, and a member of $H_s$ is
+already a condition of $H_t$ with empty tail. Thus the corresponding
+master conditions commute with restriction, up to forcing equivalence.
+
+At [901–920](paper.tex#L901-L920) take $\xi<\eta<\gamma$. Compare the
+extensions of the two earlier choices obtained by appending the tail
+of $m_{t_\gamma}$.
+
+1. Below $j(t_\xi)$ the later choice refines the earlier one.
+2. On $[j(t_\xi),j(t_\eta))$ the later choice refines the new master
+   tail there, by coherence and $q_\eta\le m_{t_\eta}$.
+3. At and above $j(t_\eta)$ both use the same tail.
+
+Thus an infimum of a descending chain suffices. The antichain is met
+inside the new regular cut. Cofinal cuts put every image of a member of
+$H$ in the generated filter. The [factor map](paper.tex#L922-L939) then
+uses singleton seeds to fix ordinals below $\theta^{++}$. Evaluation
+of the image enumeration at these ordinals puts the whole rank segment
+in the range. Induction on rank and injectivity identify its elements
+with their preimages.
+
+### Lemma 14. Why the two upper conditions can be compared
+
+* [1134–1157](paper.tex#L1134-L1157). To meet a dense open set
+  $j(f)(a)$ first intersect, in the normal ultrapower, the candidate
+  dense sets indexed by tuples below its $\theta^{++}$. There are at
+  most $\theta^{++}$ of them there, fewer than the closure bound
+  $\theta^{+4}$. It is the universal assertion about the intersection
+  which transfers to $M$. The actual tuple need not be a pointwise
+  image.
+* [1159–1205](paper.tex#L1159-L1205). The inserted old top uses
+  [Eskew p. 24, (4)(b)](https://arxiv.org/pdf/1901.02821v4#page=24),
+  with its original predecessor. The retained top uses (4)(a), now
+  with predecessor $\theta$. Thus its one-variable map is the section
+  of $j(H)$ at $\theta$. Its class is the factor image of the two-seed
+  evaluation of $H$, by the displayed identity in the paper. Hence it
+  belongs to the filter generated by the image of $g$.
+* [1207–1251](paper.tex#L1207-L1251). In the product the two
+  coordinates can be strengthened separately because the old
+  quadruple stays present. Decide the name for a **lower condition
+  and an index** by direct refinement upstairs. There are at most
+  $2^\theta$ possibilities and the upper direct order is
+  $(2^\theta)^{++}$-closed in $M$. Deciding classes are dense below
+  the original one since one can strengthen the one-variable class
+  first, shrinking its domain as above. Pick a deciding refinement
+  $T$ with class in the generated filter. Only now choose $r\le q$
+  downstairs deciding the old value. The conditions $T_r,T$ have
+  compatible one-variable classes in the same collapse. The required
+  witness to their compatibility is a collapse condition in $M$,
+  even though the generic filter used to select it need not belong to
+  $M$. Apply the direct union proof in $M$ to their common stem
+  $\langle\theta\rangle$. The two product conditions would force
+  incompatible values at the same index.
+
+This proves only the stated regularity implication from the inputs
+of Section 7. It requires no transfer of measurability.
