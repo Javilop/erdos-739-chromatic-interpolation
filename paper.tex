@@ -44,7 +44,7 @@
 {\noindent\fontsize{21}{25}\selectfont\bfseries\color{ink}Chromatic interpolation for infinite graphs\par}
 \medskip
 {\noindent\sffamily Javi Lopez with OpenAI Codex \quad / \quad 22 December 2026;
-version 2.1, 25 December 2026\par}
+version 2.2, 28 December 2026\par}
 \medskip
 \begin{abstract}
 We give a relative consistency proof of a positive answer to Galvin's
@@ -526,30 +526,95 @@ take $\Aa$ trivial. If $\delta>\kappa$ force also with
 $\Col(\kappa,\delta)$ at the end. Then $\mathsf C(\kappa)$ holds.
 \end{lemma}
 \begin{proof}
-\step{The first projection.}
-For a tower as above, $j(\Pp)=R(m,\lambda)^V$ by closure of $M$,
-and this is $\lambda$-cc. Project onto $\Pp$ by restriction to all
-terminal labels below $\kappa$. Independently retain the subtree at
-one fixed immediate child of label $\kappa$. The two parts can be
-strengthened independently by union, so there is a projection onto
-$\Pp\times R(\kappa,\lambda)^V$. Compose with Lemma~\ref{lem:term}
-through $\Pp$ to obtain
-\[
-   \pi:j(\Pp)\longrightarrow \Pp*\dot Q,\qquad
-   Q=R(\kappa,\lambda)^{V[G]} ,
-\]
-where $G$ is the first generic. Here $\Pp$ is $\kappa$-cc of size
-$\kappa$, and the exponent bounds follow from the hypotheses.
-For $p\in\Pp$ the value is $(p,\dot 1)$. By Lemma~\ref{lem:tree} and
-unions, $Q$ is $(\kappa,\lambda)$-nice, as $\lambda$ remains Mahlo.
+\step{The four hypotheses for the first projection.}
+Let $P$ denote $\Pp$, set $J=j(P)$, and write $G$ for the $P$-generic and
+$Q=R(\kappa,\lambda)^{V[G]}$. We check E, Lemma 2.9.
 
-Let $\widehat G$ be generic for $j(\Pp)$ and let
-$G*K=\pi[\widehat G]$. In $V[\widehat G]$, E, Lemma 2.9 supplies
-\[
-   j_0:V[G]\longrightarrow M[\widehat G],\qquad
-   \widehat K\subseteq j_0(Q)\ \text{generic over } M[\widehat G],
-   \qquad j_0\im K\subseteq\widehat K .
-\]
+\step{(1) Tower.}
+Choose the embedding from Eskew 2.7, p. 4. Clause (4) supplies the generating
+$(\kappa,\lambda)$-tower. Clauses (1) and (3) give critical point $\kappa$,
+$j(\kappa)=\lambda$, $M^{<\lambda}\subseteq M$ and $\sup
+j[\lambda]=j(\lambda)<\lambda^+$.
+
+\step{(2) Rank and chain condition.}
+In each $P$-condition fewer than $\kappa$ positions occur at each finite depth by
+the local bounds and regularity. Their countable union still has size below
+$\kappa$. All ordinals in the finite addresses and values are therefore jointly
+bounded below $\kappa$. Thus $P\subseteq V_\kappa$ and $j(p)=p$ for each $p\in
+P$.
+
+By elementarity $J=R(m,\lambda)^M$. Closure gives agreement on regular labels
+below $\lambda$ and puts every ground condition in $M$ by a short enumeration,
+using the same depth count at $\lambda$. Thus $J=R(m,\lambda)^V$. Lemma 8
+\emph{in $V$} gives the required $\lambda$-cc. At $\kappa$ it gives $|P|=\kappa$
+and the $\kappa$-cc.
+
+\step{(3) Niceness in the extension.}
+Forcing with $P$ preserves regular cardinals from $\kappa$ up. Every ground
+inaccessible $\rho\in(\kappa,\lambda]$ stays strong limit since subsets of
+$\beta<\rho$ have at most $2^{\kappa\cdot|\beta|}<\rho$ possible ground nice
+names. The $\lambda$-cc preserves the stationary set of smaller inaccessibles
+above $\kappa$, so $\lambda$ remains Mahlo.
+
+For the definition preceding E, Lemma 2.9, take $Q_t$ to keep terminal types $b<t$
+and put $Q_\lambda=Q$. These cuts increase and cover since each condition has
+bounded types. For $t<\lambda$ the size is at most $2^{\max(\kappa,|t|)}<\lambda$
+since ancestor labels never exceed the terminal type. A common extension
+restricts back to the cut. Conversely any refinement of a restriction pastes to
+the original by union, so maximal antichains remain predense. This proves
+regularity. For \emph{every} $t\le\lambda$, the infimum of a compatible pair or
+of a directed family of size below $\kappa$ is its union. Values agree and each
+local bound is regular and at least $\kappa$.
+
+\step{(4) Projection fixing the original forcing.}
+Send $z\in J$ to its restriction to terminal types below $\kappa$ and its subtree
+at the root child $(\kappa,0)$ with that prefix deleted. This maps into $P\times
+R(\kappa,\lambda)^V$ and preserves order and top. All types in that child are at
+least $\kappa$. Thus refinements of the two disjoint parts paste simultaneously
+into $z$ by union. Local bounds survive finite unions, and the subtree costs at
+most one root child.
+
+Apply Lemma 9 with $\mathbb A=P$, $a=\kappa$, $l=\lambda$. For regular
+$b\in[\kappa,\lambda)$ and $\eta<\kappa$, maps $\eta\to b$ have bounded range.
+For each bound $\xi<b$ put $\nu=\max(m,|\xi|,|\eta|)$. Then $|\xi|^{|\eta|}\le
+2^\nu=\nu^+\le b$. Summing gives $b^{<\kappa}=b$.
+
+The term map retains the first coordinate and reads subtree values as codes for
+ordinal names. Deciding antichains have size below $\kappa$, so $b$ codes suffice
+at type $b$. For a requested refinement, work below its first coordinate. At each
+node of label $c$, decide the local support length by an antichain, then cover
+each entry by another. Regularity and the $c$-cc bound all possible local entries
+together below $c$. Hence all possible terminals form one legal ground support.
+Keep old codes and encode each new value conditionally, defaulting to zero when
+absent. This lifts the refinement. The composite $\pi:J\to P*\dot Q$ sends every
+old $p$ to $(p,\dot 1)$ since its child is empty.
+
+\step{The lift.}
+For $J$-generic $\widehat G$ projecting to $G*K$, $j[G]\subseteq\widehat G$ since
+$P\subset V_\kappa$ and each $p\in G$ is extended by the low restriction of some member of $\widehat G$. Thus $j_0:V[G]\to
+M[\widehat G]$. The latter is closed under sequences shorter than $\lambda$ in
+$V[\widehat G]$: decide each ordinal entry by a ground antichain of size
+$<\lambda$ using the $\lambda$-cc of $J$, collect the tables in $M$, then
+evaluate. Code other entries by a target well-order of a rank segment.
+
+Here is the concrete check of Eskew 2.9. Cut $Q$ at terminal types $<t$ for
+$t<\lambda$. Each $K_t=K\cap Q_t$ is directed by restriction and has size
+$<\lambda$. The ground tower pairs possible member names with their images under $j$.
+Evaluating these pairs and selecting first values in $K_t$ gives $j_0[K_t]$ as a
+set. Its short enumeration belongs to the target. Thus $m_t=\bigcup j_0[K_t]$ is
+legal in $j_0(Q_t)$, whose root has label $\lambda$. Its restriction at $j(s)$
+for $s<t$ is $m_s$ because restriction maps $K_t$ onto $K_s$. In $V[G]$, $Q$ is
+$\lambda$-cc of size $\lambda$ with $\lambda$ still inaccessible, hence has at
+most $\lambda$ maximal antichains. Apply $j_0$ to such a listing. Externally its
+length has size at most $\lambda$ by the tower bound. In the target each
+antichain fits in a bounded cut by the internal chain condition. Choose
+increasing cofinal $t_\gamma$ so the $\gamma$th fits below $j(t_\gamma)$. Unite
+$m_{t_\gamma}$ with the earlier descending chain, which lies in the target by
+closure. They agree by restriction, and fewer than $\lambda$ assignments satisfy
+the local size bounds. Refine in the cut to meet the antichain. No bound at
+$\lambda$ is required. The resulting filter contains $j_0[K]$ and yields
+$j^\sharp:V[G][K]\to M[\widehat G][\widehat K]$.
+Thus $j^\sharp$ extends $j_0$ and has critical point $\kappa$.
 
 \step{The second projection.}
 In $V[G]$ project $Q$ onto the desired remaining forcing $S$.
@@ -560,8 +625,10 @@ the tree of initial segments of maps $\kappa\to\delta$ of length
 $<\kappa$ into $\Aa$, starting at the top, mapping the immediate
 successors onto the cone below the current value and taking a lower
 bound at a limit. Send a partial map to the image of its longest
-initial segment. The first missing coordinate permits any requested
-strengthening. The second factor is the final collapse computed in
+initial segment. To lift a requested strengthening, fill the
+first missing coordinate with a digit mapping the new initial segment
+to the request. This can expose further old digits. Monotonicity then
+gives an image below the request, exactly what a projection needs. The second factor is the final collapse computed in
 $V[G]$. The iteration $\Aa*\dot R(\delta,\lambda)$ is $\kappa$-closed,
 so it adds no sequences of ordinals of length $<\kappa$ and leaves
 this poset unchanged. Apply Lemma~\ref{lem:term} through $\Aa$ to the subtree. Its exponent
@@ -571,11 +638,7 @@ $|\Pp|=\kappa<\delta$. We obtain a projection
    \sigma:Q\to S=(\Aa*\dot R(\delta,\lambda))\times\Col(\kappa,\delta).
 \]
 Write $F=\sigma[K]$, with coordinates $h,H,g$ respectively, keeping
-only $H$ in the identity case. Then
-$j_0(\sigma)[\widehat K]$ is generic for $j_0(S)$ over $M[\widehat G]$
-and contains $j_0\im F$. By Silver's criterion this gives an elementary
-lift on $V[G][F]$ with critical point $\kappa$. In particular this
-step does not require $K$ to belong to $V[G][F]$.
+only $H$ in the identity case. Thus $V[G][F]\subseteq V[G][K]$.
 
 \step{The quotient.}
 Work in $V[G][F]$ and let $D$ be the quotient of $j(\Pp)$ by the
@@ -607,41 +670,42 @@ again a union after the required evaluations, and belongs to $H$ by
 directedness and weakening. Thus the union is in $D$. This proves that
 $D$ is $\kappa$-centered, a claim stronger than mere centeredness of
 the ambient poset in the intermediate model.
+When $\delta>\kappa$, we can instead supplement the color of
+Lemma~\ref{lem:center} with just the first missing coordinate of the
+first root factor after evaluation by $G$. Within a color class the
+partial maps agree below this common hole and all omit it, so their
+union has the same initial segment. The second collapse factor is
+handled directly by directedness in $g$.
 
 \step{Deriving the ideal.}
-In forcing with $D$ over $V[G][F]$, take the lifted embedding $j^*$ on
-$V[G][F]$ above. We first fix the lifted generics as names. A
-$D$-generic is a $j(\Pp)$-generic $\widehat G$ over $V$ projecting to
-$G*F$ and yielding $G*K$ under $\pi$. By E, Lemma 2.9, $D$ forces
-that some filter on $j_0(Q)$ meets every dense subset in
-$M[\widehat G]$ and contains $j_0\im K$. This is a set-sized assertion.
-Use a $j(\Pp)$-name in $M$ for the collection of dense subsets of
-$j(\dot Q)$ computed in the target extension. To name $j_0\im K$,
-use the ground set of pairs $(\tau,j(\tau))$ for the possible
-member names $\tau$ of the underlying set of $\dot Q$. Evaluate the
-first names by $G$ and the second by $\widehat G$. Keep the second
-values when the first belong to $K$. The maximum principle gives a
-$D$-name for one such $\widehat K$, hence also for the filter
-$\widehat F=j_0(\sigma)[\widehat K]$, using the image of a
-$\Pp$-name for $\sigma$. For $X\subseteq\kappa$ in
-$V[G][F]$ choose a ground $\Pp*\dot S$-name $\dot X$ with
-$\dot X^{G*F}=X$, from a fixed set of nice names, and put
-\[
-   b_X=\big\Vert\,\kappa\in j(\dot X)^{\widehat G*\widehat F}\,
-       \big\Vert_{\mathrm{RO}(D)} ,
-\]
-that is, the Boolean value of $\kappa\in j^*(X)$. If two names evaluate
-to $X$, some condition of $G*F$ forces them equal. Its image under $j$
-belongs to $\widehat G*\widehat F$, since $j_0\im F\subseteq\widehat F$,
-so $D$ forces the two images to be equal. Thus $b_X$ does not depend on
-the name, and the construction uses only a set of names.
-Elementarity and the critical point give a Boolean homomorphism
-preserving joins of length $<\kappa$, killing all bounded sets and
-sending $\kappa$ to one. Its kernel is the required uniform
-$\kappa$-complete ideal. The nonzero part of the completion of $D$ is
-$\kappa$-centered by upward closure of the centers of its dense
-subset. Equal labels on the nonzero $b_X$ give nonzero finite meets,
-so the same conclusion holds for the positive quotient.
+Put $L=G*F$ and $B=V[L]$. We explain why the embedding on
+$V[G][K]$ gives a single name for a measure on the old subsets of
+$\kappa$, without presuming elementarity on restriction to $B$.
+
+Write $\rho=(\mathrm{id}*\dot\sigma)\pi$. To lift a refinement through the second
+map, choose a name for its $Q$-refinement below the improved $P$-condition and
+then lift through $\pi$. For ground dense $E\subset J$ and $z\in D$, the images
+of members of $E$ below $z$ are dense below $\rho(z)$ by projection lifting. They
+meet $L$, so $E\cap D$ is dense in $D$. Over $B=V[L]$, a $D$-generic is therefore
+$J$-generic over $V$. Its projected filter is exactly $L$, since for each $l\in
+L$ a dense set has image below or incompatible with $l$, and incompatibility is
+impossible in $D$. Thus $F$ is generated by $\sigma[K]$, giving $B\subseteq
+V[G][K]$.
+
+On $\mathcal P(\kappa)^B$ the seed test $\kappa\in j^\sharp(X)$ defines an
+ultrafilter avoiding bounded sets and respecting unions of length $<\kappa$ from
+$B$, since the indices are fixed. Take a ground set of nice $P*\dot Q$-names
+for subsets of $\kappa$. Evaluate each pair $(\tau,j(\tau))$ by
+$G*K$ and $\widehat G*\widehat K$, respectively. Retain the first
+values in $\mathcal P(\kappa)^B$ whose second values contain $\kappa$. These properties hold in every such generic extension. By the
+maximum principle fix one $D$-name $\dot U$ for these properties over the old
+algebra and old lists. No elementarity of the restriction to $B$ is assumed. In
+$B$ put $I=\{X\subseteq\kappa:1_D\Vdash\check X\notin\dot U\}$. This ideal is
+proper, uniform and $\kappa$-complete by regularity and the union rule. For each
+positive $X$, take the color of a condition forcing membership in $\dot U$. A
+common extension for like colors forces the finite intersection into $\dot U$,
+making it positive. Choosing one representative per positive class gives $\mathsf
+C(\kappa)$.
 \end{proof}
 \section*{6. Simultaneous preparation}
 
@@ -870,73 +934,91 @@ $\lambda$ and the size bound on the collapse. In particular it adds
 no subsets of $\kappa$ or short sequences of them, so the ideal and
 its centering persist. This proves (ii).
 
-\step{Lifting the top tower.}
-Write $\widehat G=G*H$ for the $\Pp_\Omega$-generic split at $\theta$,
-and $W=V[\widehat G]$. First lift to
-$j_0:V[G]\to M[\widehat G]$ using the initial segment.
-By the $\Omega$-cc and closure of $M$, $M[\widehat G]$ is closed under
-$<\Omega$-sequences in $W$. For ordinal sequences use deciding
-antichains. For elements of the model choose names in $M$ and code
-them by ordinals from a well-order in $M$ of a sufficiently large
-rank of names.
+\step{The extender in (iii).}
+Write $\lambda=(2^\theta)^+=\theta^{++}$ in $W$. We retain the
+tower $j:V\to M$ with $j(\theta)=\Omega$ fixed in the construction
+of the iteration. We lift through only one further tree, then derive
+a system of measures which works in the full extension.
 
-Let $Q$ be the tail from $\theta$ to $\Omega$ in $V[G]$, with
-regular initial segments $Q_t$ cut at $t<\Omega$. These have size
-$<\Omega$ and cover $Q$. In $V[G]$, $\Omega$ is inaccessible and
-$Q$ is $\Omega$-cc of size $\le\Omega$. Consequently there are at most
-$\Omega$ maximal antichains of $Q$. In $W$ we may thus list all the
-maximal antichains of $j_0(Q)$ belonging to $M[\widehat G]$ in length
-$\Omega$, since $j(\Omega)<\Omega^+$ in $V$. Each is contained in some
-$j_0(Q_t)$ by the internal $j(\Omega)$-cc and regularity, and
-$\sup j\im\Omega=j(\Omega)$.
+\step{The cut after stage $\theta$.}
+Let $W=V[\widehat G]$ for $\Pp_\Omega=j(\Pp_\theta)$ and let $G$ be the prefix
+below $\theta$. In $B=V[G]$ the next endpoint $t=c(\theta)$ is Mahlo,
+$Q=R(\theta,t)$ has size $t<\Omega$, and $\Omega$ is inaccessible. Let $K$ be the
+stage-$\theta$ generic and $A=B[K]$. There is no intervening stage, so
+$A=V[\widehat G\upharpoonright t]$. In $A$, $t=\theta^+$ and the remaining tail
+is $t$-closed. Thus
+\[
+  \text{every sequence in }W\text{ of at most }\theta\text{ elements of }A\text{
+belongs to }A. \tag{*}
+\]
+First decide ordinal entries by successive strengthening and a final bound. For
+other entries use an $A$-well-order of a rank segment. Closure only below
+$\theta$ would not suffice. No agreement on all families of subsets of $\theta$
+is assumed.
 
-We adapt the proof of E, Lemma 2.9 using initial restrictions, so
-binary infima of arbitrary compatible pairs in an iteration are
-unnecessary. The stage base at $\theta$ in the long iteration is
-$b(\theta)=\theta$, since $\theta$ is a Mahlo limit point of $j(X)$.
-Thus in $V[G]$ the tail $Q$ and its cuts $Q_t$ have directed infima
-for families of size $<\theta$, commuting with restriction as shown
-above. By elementarity the corresponding bound for $j_0(Q)$ and
-$j_0(Q_t)$ in $M[\widehat G]$ is $j_0(\theta)=\Omega$.
-For $H_t=H\cap Q_t$, the set $j_0\im H_t$ is directed, and a listing
-of length $<\Omega$ belongs to $M[\widehat G]$ by closure. Hence
-$m_t=\inf j_0\im H_t$ exists in $j_0(Q_t)$. For $s<t$ we have
-$m_t\res j(s)=m_s$ up to equivalence, since restriction carries
-$H_t$ onto $H_s$.
+\step{One master condition.}
+The fixed prefix gives $j_0:B\to U=M[\widehat G]$. As in Lemma~\ref{lem:gap}, the
+$\Omega$-cc and tower closure give closure of $U$ under sequences shorter than
+$\Omega$ in $W$. Hence $V_\Omega^W\subset U$ by rank induction and
+inaccessibility. The family $j_0[K]$ is a set in $W$ by evaluating paired ground
+names and restricting first values to $K$. Its size is below $\Omega$, so its
+enumeration belongs to $U$. Its union is a master condition in
+$j_0(Q)=R(\Omega,j(t))^U$, by directedness and regularity at every node.
 
-Choose increasing cofinal cuts $t_\gamma$ for the listed antichains.
-Construct decreasing $q_\gamma\in j_0(Q_{t_\gamma})$ below
-$m_{t_\gamma}$ meeting the $\gamma$-th antichain. At stage $\gamma$
-append to each earlier $q_\xi$ the tail of $m_{t_\gamma}$ beyond
-$j(t_\xi)$. By coherence these are valid conditions below $m_{t_\gamma}$
-and form a descending chain. Indeed for $\xi<\eta<\gamma$ the condition
-$q_\eta$ extends $q_\xi$ and is below $m_{t_\eta}$. This chain belongs
-to $M[\widehat G]$ by closure. For $\gamma>0$ its infimum exists
-in that cut by the directed-infimum bound just proved. For $\gamma=0$
-take $m_{t_\gamma}$. In either case refine within the cut to meet the
-antichain by regularity of the cut.
-The resulting filter $\widehat H$ is generic over $M[\widehat G]$ and
-contains $j_0\im H$. Thus the tower lifts in $W$ to
-$j^*:W\to N=M[\widehat G*\widehat H]$.
+In $B$, list the dense subsets of $Q$ in length $\delta=(2^t)^B<\Omega$. The
+image listing in $U$ has length $j(\delta)<j(\Omega)<(\Omega^+)^V$, of size at
+most $\Omega$ in $W$. Descend below the master through this list. Each earlier
+chain at a limit below $\Omega$ belongs to $U$ and has a union there. No final
+bound is needed. This produces $\widehat K$ and a lift
+\[
+   i:A\longrightarrow N=U[\widehat K]\subseteq W,\qquad i(\theta)=\Omega,\qquad
+V_\Omega^N=V_\Omega^W .
+\]
+Only objects of $A$ will be evaluated under $i$.
 
-\step{The short extender.}
-Since $\Omega$ remains inaccessible, closure gives
-$V_\Omega^W\subseteq M[\widehat G]\subseteq N$. Put
-$\lambda=(2^\theta)^+=\theta^{++}<\Omega$. By (i),
-$|V_{\theta+2}|=\lambda$ in both $W$ and $N$. Derive the
-$(\theta,\lambda)$-extender from $j^*$. This is a set in $W$ by
-using the ground tower on names for subsets of finite powers of
-$\theta$ and evaluating their images with the lifted generics.
-Let $k_E$ be the factor map of the extender ultrapower into $N$.
-Every ordinal $\xi<\lambda$ is in its range by the singleton seed
-$\{\xi\}$ and the unary projection. Thus $k_E$ fixes these ordinals
-by induction. Its range contains $j^*(f)(\theta)$, where $f(\xi)$
-enumerates $V_{\xi+2}$ by its cardinal for $\xi<\theta$. Evaluating
-at ordinals below $\lambda$ puts every element of $V_{\theta+2}^W$
-in the range. Induct on rank there. For $x=k_E(y)$, each $z\in x$
-is already fixed, so $z\in y$ by elementarity. Conversely, if $u\in y$
-then $k_E(u)\in x$ is fixed, so $u=k_E(u)\in x$ by injectivity.
-Thus $x=y$, proving (iii).
+\step{All functions of $W$.}
+For finite $a\subseteq\lambda$ take $E_a=\{X\subseteq[\theta]^{|a|}:a\in i(X)\}$.
+All these $X$ are old by (*). The system is a set by pairing nice ground names
+with their tower images and evaluating with the two generics. Boolean operations,
+projection to subtuples and lists of length below $\theta$ transfer, giving
+coherent $\theta$-complete ultrafilters. For normality, a $\theta$-valued
+function below the coordinate $\alpha\in a$ modulo $E_a$ has value
+$\xi=i(f)(a)<\alpha$ by (*). Adjoin $\xi$ to the support to represent it by that
+coordinate.
+
+For the simultaneous countable test take $X_n\in E_{a_n}$. The list lies in $A$
+by (*). For $S=\bigcup_n a_n$, $i(S)=i[S]$ by countability. The increasing map
+$i(\xi)\mapsto\xi$ on $i(S)$ lies in $N$ by short sequence closure of $U$. It
+sends the tuples $i(a_n)$ into $i(X_n)$, so reflection gives one increasing map
+$S\to\theta$ meeting all tests.
+
+Form the usual finite-support ultrapower of $W$, combining supports for equality
+and membership. For arbitrary $f:[\theta]^{|a|}\to W$ the ordinal function
+$r_f(s)=\operatorname{rank}(f(s))$ is old by (*). Assign $i(r_f)(a)$ to $[a,f]$.
+The ordinal respects equality and decreases strictly down membership, by applying
+the seed tests to the old rank functions. On any set of representatives, bound
+all ranks by an ordinal and evaluate using a set of paired names. The relation is
+set-like: a predecessor can default to $\varnothing$ off the membership test,
+leaving only functions into $\bigcup\operatorname{ran}(f)\cup\{\varnothing\}$ on
+finite supports. Hence the ultrapower has a transitive collapse $L$.
+
+\step{Recovering the rank.}
+Old representatives compare by their evaluations $i(f)(a)$. In $A$ choose
+$F(\alpha)$ enumerating $V_{\alpha+2}^A$ by its cardinal for $\alpha<\theta$.
+Then $i(F)(\theta)$ enumerates $V_{\theta+2}^W$ in length $\lambda$ by GCH and
+agreement below $\Omega$. Each $x$ there has an old representative by evaluating
+this enumeration at a seed $\xi<\lambda$, using support $\{\theta,\xi\}$, reusing
+a coordinate if equal and defaulting off the domain. Conversely every member of a
+class with an old representative has an old representative by the preceding
+default construction and (*), since its values lie in an old set. Induct on the
+rank of the evaluation $x$. Every $y\in x$ has an old representative whose class
+is a member, and every member has an old representative evaluating into $x$. By
+induction, both inclusions hold after collapse. Thus $V_{\theta+2}^W\subseteq L$.
+Completeness fixes ordinals below $\theta$ and the singleton seeds give $\lambda$
+ordered coordinates below its image. Thus the critical point is $\theta$. The
+image exceeds $\lambda$ since it is inaccessible in $L$, which computes the full
+double power set of $\theta$.
+This proves (iii).
 \end{proof}
 \section*{7. The interleaved Radin forcing}
 
@@ -1220,35 +1302,53 @@ data refer only to predecessors below $\theta$. A point inserted
 between $\theta$ and $j(\theta)$ comes from $B$, and its data refer
 only to the top quadruple and to predecessors at least $\theta$. Hence
 the parts of a condition below and above $\theta$ can be strengthened
-independently, and the order is coordinatewise. The lower
-factor has size at most $2^\theta$ in $M$. The product forces
-$j(\dot f)(\xi)\ge\theta$ for some $\xi<\eta$. In the upper forcing
-one can therefore name a pair $(q,\xi)$ with $q\le p$ in the lower
-factor forcing this inequality after the upper generic is given.
-Below every direct refinement of $T_p$ a further direct refinement can
-decide such a pair. Indeed there are at most $2^\theta$ possibilities.
-In $M$ apply the image of the Prikry property and of the direct
-closure assertion in Section~7 to $j(w)$ with first point $\theta$.
-The direct order here is $(2^\theta)^{++}$-closed in $M$. Decide
-successively whether the name equals each candidate and take a
-direct lower bound. It must decide the pair.
+independently, and the order is coordinatewise. Write this product
+as $L\times Q$ and let $K$ denote the filter generated by $k\im g$.
+The relation $T_r\le T_p$ above is direct, since both have just the
+same two points.
 
-The classes of the last $h$-functions of these deciding direct
-refinements are dense below the class for $T_p$. To realize any stronger
-class first choose a representative and shrink the ordinal domain to
-where it refines the old function, then make the deciding direct
-refinement. Shrinking can always keep all higher measures by restricting
-the first coordinates to the same normal measure-one set. By genericity
-choose such a refinement $T$ whose class is in the filter generated by
-$k\im g$, and let $(q,\xi)$ be the decided pair. Thus $(q,T)$ forces
-$j(\dot f)(\xi)\ge\theta$ in $M$.
+\step{Good upper conditions.}
+Call a direct refinement $T$ of $T_p$ good when the class $c(T)$ of
+its last one-variable map modulo $j(U)$ lies in $K$. In particular
+$T_r$ is good for every $r\le p$.
+Any two good conditions are compatible in $M$ by Lemma 13: their classes have a
+common refinement in $P(\theta,j(\theta))^M$ and their two-variable values
+lie in the same internal
+guide. Every directly dense family in $M$ below $T_p$ has a good member. Its
+classes are dense below $c(T_p)$, since any stronger class can first be realized
+by a representative after shrinking the normal domain and the first points of
+sequences accordingly. Then refine directly into the family, which only
+strengthens the class. Now use genericity of $K$.
 
-In $W$ take $r\le q$ deciding $\dot f(\xi)=\alpha<\theta$. Now
-$r^\dagger=(r,T_r)\le j(r)$ forces $j(\dot f)(\xi)=\alpha$ in $M$.
-But $T_r$ and $T$ have compatible last classes, and their two-variable
-functions represent members of the same guiding filter. By the common
-refinement argument in Section 7 they are compatible in $M$. This
-contradiction proves the lemma.
+\step{The contradiction.}
+In $M$ the downward sets
+\[
+ D_{q,\xi}=\{S\in Q:(q,S)\Vdash j(\dot f)(\xi)\ge\theta\},
+ \qquad q\in L,\quad \xi<\eta,
+\]
+have dense union. Below $p^\dagger\le j(p)$ cofinality gives a witness to the
+inequality since $\theta<j(\theta)$ and $j(\eta)=\eta$. Extend any rectangle to
+decide a witness, then keep its upper coordinate. Below any direct upper
+refinement, decide in succession whether the upper generic meets each set. The
+tests are indexed by $L\times\eta$. Work in $M$. Here $\theta$ is
+measurable since $U\in V_{\theta+2}^W\subseteq M$, and $w\in j(Z)$ is
+admissible. In the lower cone $L$ through $w$ the starting point is
+fixed and all inserted lower sequences lie in $V_\theta$.
+As in Lemma~\ref{lem:lower}, there are at most $\theta$ finite stems.
+The final sequence $w$ is fixed, and the varying top data are coded
+by finitely many subsets of $V_\theta$. Thus $|L|\le 2^\theta$ and
+$|L\times\eta|\le 2^\theta$ since $\eta<\theta$. Use the Prikry property and
+$(2^\theta)^{++}$-closure of the direct order in $M$ (Section 7 applied upstairs
+with first point $\theta$), including a final bound. Some answer must be yes by
+density. Its set is dense below the bound, since a condition with no extension in
+the set would force a miss by downward closure. All direct refinements of $T_p$
+deciding every test form a directly dense family in $M$, defined without $K$.
+Choose a good one $T$ and a pair $(q,\xi)$ whose test it answers
+affirmatively. In $W$ choose $r\le q$ deciding $\dot
+f(\xi)=\alpha<\theta$. Refine $T,T_r$ jointly in $M$ and then into $D_{q,\xi}$,
+obtaining $S$. Now $(r,S)$ forces the inequality and extends $r^\dagger\le j(r)$,
+which forces equality to $j(\alpha)=\alpha$. This contradiction proves
+regularity.
 \end{proof}
 \section*{9. The final model}
 
@@ -1422,11 +1522,20 @@ is cited in its journal version, and Section~7 says that E asserts,
 rather than proves, the closure of the direct order of two-entry cones.
 
 \step{Clarifications of 26 December 2026.}
-Following a further AI-assisted reading, Lemma~\ref{lem:gap} now
-chooses the lifted generics by the maximum principle and
-Proposition~\ref{prop:prep}(iii) specifies the directed infima in the
+In the 26 December text, Lemma~\ref{lem:gap} chose the lifted generics by the maximum principle and
+Proposition~\ref{prop:prep}(iii) specified the directed infima in the
 image cuts. Sections~7 and~8 spell out the guide witnesses and the
 two order clauses at the inserted point. The statements and numbering
+are unchanged.
+
+\step{Version 2.2.}
+Lemma~\ref{lem:gap} now checks the four lifting hypotheses explicitly
+and uses the old subsets of $\kappa$ to derive the ideal.
+Proposition~\ref{prop:prep}(iii) now lifts through just the first tree
+above the prefix and treats all functions of the final extension.
+Lemma~\ref{lem:top} uses downward sets and counts the tests inside
+the target model. These written proofs supersede the corresponding
+arguments of version 2.1. The theorem statements and Lean files
 are unchanged.
 \small
 \begin{thebibliography}{99}

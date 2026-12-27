@@ -1,12 +1,20 @@
 # Chromatic interpolation for infinite graphs
 
-**Javi Lopez · 22 December 2026 · v2.1, 25 December 2026**
+**Javi Lopez · 22 December 2026 · v2.2, 28 December 2026**
 
-[Paper v2.1 (PDF, CI artifact)](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/8f3ef3e254a035dcd7449636995900ebd494fb70/paper.pdf) · [Forcing proof guide](CHECKING.md) · [Line-by-line verification guide](VERIFICATION-GUIDE-96a4h8.md) · [Review notes](REVIEW-NOTES.md) · [Lean guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions)
+[Paper v2.2 (PDF, CI artifact)](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml?query=branch%3Amain) · [LaTeX source](paper.tex) · [Paper v1 (PDF)](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/8f3ef3e254a035dcd7449636995900ebd494fb70/paper.pdf) · [Forcing proof guide](CHECKING.md) · [Line-by-line verification guide](VERIFICATION-GUIDE-96a4h8.md) · [Review notes](REVIEW-NOTES.md) · [Lean guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions)
 
 This paper proposes a relative independence result for [Galvin’s question, Erdős #739](https://www.erdosproblems.com/739). If a graph needs infinitely many colors, can we delete edges and vertices to obtain exactly any smaller infinite chromatic number? We may delete edges between retained vertices. The number of vertices is unrestricted.
 
-**Three forcing checks, 27 December 2026.** [Read online](THREE-CHECKS.md) · [LaTeX source](THREE-CHECKS.tex) · [CI artifacts](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml). Page 1 checks the centered quotient in Lemma 11. Page 2 derives the extender of Proposition 12(iii) by lifting through one tree. Page 3 gives a shorter regularity argument for Lemma 14 with downward closed sets of upper conditions. All three are written arguments keyed to the unchanged article at `da706974`. I prepared the guide with OpenAI Codex (Astra). The internal AI checks do not constitute independent human verification. Lean checks the graph implication under model hypotheses. The forcing arguments here still require mathematical review.
+**Version 2.2.** The article now includes the three forcing arguments. The mathematical statements and Lean sources are unchanged. The proof of the consistency result is written mathematics.
+
+| Step | Article |
+|---|---|
+| Lemma 11 | [The four hypotheses and the lift](paper.tex#L529-L618), [the second projection and the ideal](paper.tex#L619-L709). The [separate first-projection note](FIRST-PROJECTION.md) also gives the cross-references to version 2.1. |
+| Proposition 12(iii) | [The lift through a single tree and the extender](paper.tex#L937-L1022) |
+| Lemma 14 | [Insertion and regularity](paper.tex#L1216-L1352), including [the number of tests in the target model](paper.tex#L1333-L1340) |
+
+**Supplement to version 2.1, 27 December 2026.** [Read online](THREE-CHECKS.md) · [LaTeX source](THREE-CHECKS.tex) · [CI artifacts](https://github.com/Javilop/erdos-739-chromatic-interpolation/actions/workflows/check.yml). Page 1 checks the centered quotient in Lemma 11. Page 2 derives the extender of Proposition 12(iii) by lifting through one tree. Page 3 gives a shorter regularity argument for Lemma 14 with downward closed sets of upper conditions. All three are written arguments keyed to the earlier article at `da706974`. I prepared the guide with OpenAI Codex (Astra). The internal AI checks do not constitute independent human verification. Lean checks the graph implication under model hypotheses. The forcing arguments here still require mathematical review.
 
 The `three-checks-pdf` artifact contains the supplement. To rebuild locally, run `pdflatex -no-shell-escape -halt-on-error THREE-CHECKS.tex` twice, or run `tectonic --untrusted THREE-CHECKS.tex`.
 
@@ -62,7 +70,7 @@ Section 2 implements that argument at all double successors and handles limits s
 
 ## Where the centered ideals come from
 
-[Chromatic interpolation for infinite graphs, §§3–9 (source, v2)](paper.tex)
+[Chromatic interpolation for infinite graphs, §§3–9 (source, v2.2)](paper.tex)
 
 **Indexing the successors.** Start from ZFC + GCH + a huge cardinal. Proposition 12 (§6) gives the prepared model $W$. Fix consecutive points $u<v$ of the Radin club, both Mahlo in $W$ (§7, Eskew Lemma 6.4). Write $u_i=(u^{+i})^W$, with $u_0=u$. In §9 the cone factors as $F_u\times D_{u,v}\times T_v$. For the ideals take the gap factor $D_{u,v}$ first, then the lower factor $F_u$, then the upper factor $T_v$.
 

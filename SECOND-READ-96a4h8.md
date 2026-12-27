@@ -2,7 +2,7 @@
 
 **Supplement of 27 December 2026** · [A direct union proof for Lemma 13](#a-direct-union-proof-for-lemma-13)
 
-For [EPAD 96a4h8](https://erdosproblemaday.com/submission/96a4h8), following the update of 26 December 2026. Line references use the [companion paper.tex][src] in this revision, with the clarifications of 26 December based on [61d8121](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/61d8121327d58f117780a492f890f3005555d062/paper.tex). The argument constructs a model of GCH and the **set-theoretic** interpolation statement GI from a model of GCH with a huge cardinal. The Lean implication for Formal Conjectures reaches universe zero only. The forcing construction is written mathematics.
+For [EPAD 96a4h8](https://erdosproblemaday.com/submission/96a4h8), following the update of 26 December 2026. Line references use the [companion paper.tex][src] at f6fa2c55, with the clarifications of 26 December based on [61d8121](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/61d8121327d58f117780a492f890f3005555d062/paper.tex). The argument constructs a model of GCH and the **set-theoretic** interpolation statement GI from a model of GCH with a huge cardinal. The Lean implication for Formal Conjectures reaches universe zero only. The forcing construction is written mathematics.
 
 This guide takes as read Lemma 6, GCH in the prepared model and the direct closure calculation in Section 7. It does not use a conclusion about the continuum function in Foreman's model. E denotes [Eskew, *Local saturation and square everywhere*, version 4](https://arxiv.org/pdf/1901.02821v4). The page numbers below are those printed on that version.
 
@@ -72,27 +72,27 @@ Use the notation of Section 8, now with the **short extender** $j:W\to M$, its n
 
 This is an AI-assisted reading guide. It does not claim independent human verification. In particular it leaves the general parametric forcing facts from E, pp. 23–25, as cited inputs.
 
-[src]: ./paper.tex
-[tree]: ./paper.tex#L363-L403
-[ten]: ./paper.tex#L438-L484
-[first]: ./paper.tex#L487-L552
-[second]: ./paper.tex#L554-L578
-[quot]: ./paper.tex#L580-L645
-[image]: ./paper.tex#L692-L711
-[tail]: ./paper.tex#L713-L731
-[lift]: ./paper.tex#L873-L920
-[ext]: ./paper.tex#L922-L939
-[guides]: ./paper.tex#L943-L1038
-[lower]: ./paper.tex#L1089-L1126
-[repeat]: ./paper.tex#L966-L998
-[upper]: ./paper.tex#L1134-L1157
-[insert]: ./paper.tex#L1159-L1205
-[finish]: ./paper.tex#L1207-L1252
-[end]: ./paper.tex#L1255-L1334
+[src]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex
+[tree]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L363-L403
+[ten]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L438-L484
+[first]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L487-L552
+[second]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L554-L578
+[quot]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L580-L645
+[image]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L692-L711
+[tail]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L713-L731
+[lift]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L873-L920
+[ext]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L922-L939
+[guides]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L943-L1038
+[lower]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1089-L1126
+[repeat]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L966-L998
+[upper]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1134-L1157
+[insert]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1159-L1205
+[finish]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1207-L1252
+[end]: https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1255-L1334
 
 ## A direct union proof for Lemma 13
 
-This supplement to [Lemma 13](paper.tex#L1089-L1126) checks the finite
+This supplement to [Lemma 13](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1089-L1126) checks the finite
 compatibility step directly against [Eskew, version 4, p. 23](https://arxiv.org/pdf/1901.02821v4#page=23)
 and [the ordering on p. 24](https://arxiv.org/pdf/1901.02821v4#page=24).
 It avoids choosing a new representative of a common lower bound in the
@@ -101,7 +101,7 @@ second ultrapower. Its scope is the particular guide made of collapses.
 **Local assertion.** Fix a nontrivial sequence $v$ at $b$ and a common stem ending at
 $a<b$. Consider finitely many conditions with precisely that stem and last
 entries $(v,A_j,H_j,h_j)$. Use the presentation of
-[Section 7](paper.tex#L943-L964) with $P=Q$, the identity projection and
+[Section 7](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L943-L964) with $P=Q$, the identity projection and
 $P(\alpha,\beta)=\mathrm{Col}(\alpha^{+4},\beta)$. If the last classes
 $[h_j]_{U_v}$ have a common lower bound, then the conditions have a common
 direct extension with the very same stem.
@@ -160,8 +160,8 @@ insertions, so (4)(b) is not used.
 
 **Two applications.** Equal stem and equal last class suffice for the
 centering assertion. The number of codes is at most $b$ by the
-[stem and collapse count](paper.tex#L1094-L1102). The stronger compatible-class
-version is used [at the end of Lemma 14](paper.tex#L1236-L1251).
+[stem and collapse count](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1094-L1102). The stronger compatible-class
+version is used [at the end of Lemma 14](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1236-L1251).
 There the calculation is internal to $M$. The one-variable classes are
 compatible because they are in the filter generated by the image of
 $g$. The two-variable values are in the guiding filter for $j(w)$ by
@@ -183,17 +183,17 @@ Radin argument are different embeddings.
 
 Check the [four hypotheses of Eskew's Lemma 2.9](https://arxiv.org/pdf/1901.02821v4#page=5)
 at the **first** projection. The tower hypotheses are at
-[488–502](paper.tex#L488-L502), the chain condition and the restriction
-to old conditions at [529–544](paper.tex#L529-L544), and the cover by
+[488–502](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L488-L502), the chain condition and the restriction
+to old conditions at [529–544](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L529-L544), and the cover by
 regular cuts and the two types of infima follow from
-[379–403](paper.tex#L379-L403) in the first extension. The projection
+[379–403](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L379-L403) in the first extension. The projection
 uses the spare subtree with label $\kappa$ disjoint from the low
 restriction. The lift with the required containment is built in the
 extension by the larger generic.
 
 ### Projection check
 
-In [the second projection](paper.tex#L554-L577), assume $\delta>\kappa$.
+In [the second projection](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L554-L577), assume $\delta>\kappa$.
 Work in $V[G]$. The order on partial maps puts extensions below their
 restrictions. For a condition $p$ the least missing ordinal $\alpha$ exists
 because the domain has size below $\kappa$. Put $s=p\restriction\alpha$.
@@ -215,7 +215,7 @@ stronger than two members of a filter does not by itself imply membership
 in that filter. The paper avoids this inference by keeping the two raw
 restrictions fixed. The following table checks sufficiency of this choice.
 
-Here is a test of the [second projection and quotient](paper.tex#L554-L609).
+Here is a test of the [second projection and quotient](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L554-L609).
 Take any finite same-colour family. Lemma 10 gives a ground condition
 by literal union. Test each projected coordinate of the union.
 
@@ -224,11 +224,11 @@ by literal union. Test each projected coordinate of the union.
 | Low tree $G$ | The restrictions have a common stronger member of the filter. This member extends their union, so the union lies in the filter. |
 | Intermediate $h$ if present | The raw root coordinate, before name evaluation, is recorded in the colour. It is identical throughout the family, so no preservation of unions by the nonlinear projection is needed. |
 | Final collapse $g$ if present | Its separate raw coordinate is recorded as well. The intervening closed iteration adds no short sequences changing the collapse. |
-| High tree $H$ | Evaluation commutes with finite agreeing unions by [Lemma 9](paper.tex#L405-L436). The same directedness and weakening argument as for $G$ applies. |
+| High tree $H$ | Evaluation commutes with finite agreeing unions by [Lemma 9](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L405-L436). The same directedness and weakening argument as for $G$ applies. |
 
 At $\delta=\kappa$ omit both raw coordinates. In the other case each
 has at most $\delta$ ground possibilities, and the final collapse brings
-the number of colours down to $\kappa$. For [612–644](paper.tex#L612-L644)
+the number of colours down to $\kappa$. For [612–644](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L612-L644)
 the order of operations matters. Choose **one** name for the lifted
 generic satisfying the set-sized requirements, before choosing $X$.
 Then take all Boolean values in the same completion. For
@@ -242,16 +242,16 @@ is needed.
 
 ### Proposition 12(iii). Check the extension across a new cut
 
-Use [the initial segment and closure](paper.tex#L873-L891) for the
+Use [the initial segment and closure](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L873-L891) for the
 tower of target $\Omega$. The master condition construction uses
-the [directed infima of the tail](paper.tex#L721-L731) transported
+the [directed infima of the tail](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L721-L731) transported
 from size below $\theta$ to size below $\Omega$. The closure of
 $M[\widehat G]$ puts the relevant lists there. For $s<t$ the restriction of
 $H_t$ is $H_s$. One inclusion uses weakening, and a member of $H_s$ is
 already a condition of $H_t$ with empty tail. Thus the corresponding
 master conditions commute with restriction, up to forcing equivalence.
 
-At [901–920](paper.tex#L901-L920) take $\xi<\eta<\gamma$. Compare the
+At [901–920](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L901-L920) take $\xi<\eta<\gamma$. Compare the
 extensions of the two earlier choices obtained by appending the tail
 of $m_{t_\gamma}$.
 
@@ -262,7 +262,7 @@ of $m_{t_\gamma}$.
 
 Thus an infimum of a descending chain suffices. The antichain is met
 inside the new regular cut. Cofinal cuts put every image of a member of
-$H$ in the generated filter. The [factor map](paper.tex#L922-L939) then
+$H$ in the generated filter. The [factor map](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L922-L939) then
 uses singleton seeds to fix ordinals below $\theta^{++}$. Evaluation
 of the image enumeration at these ordinals puts the whole rank segment
 in the range. Induction on rank and injectivity identify its elements
@@ -270,21 +270,21 @@ with their preimages.
 
 ### Lemma 14. Why the two upper conditions can be compared
 
-* [1134–1157](paper.tex#L1134-L1157). To meet a dense open set
+* [1134–1157](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1134-L1157). To meet a dense open set
   $j(f)(a)$ first intersect, in the normal ultrapower, the candidate
   dense sets indexed by tuples below its $\theta^{++}$. There are at
   most $\theta^{++}$ of them there, fewer than the closure bound
   $\theta^{+4}$. It is the universal assertion about the intersection
   which transfers to $M$. The actual tuple need not be a pointwise
   image.
-* [1159–1205](paper.tex#L1159-L1205). The inserted old top uses
+* [1159–1205](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1159-L1205). The inserted old top uses
   [Eskew p. 24, (4)(b)](https://arxiv.org/pdf/1901.02821v4#page=24),
   with its original predecessor. The retained top uses (4)(a), now
   with predecessor $\theta$. Thus its one-variable map is the section
   of $j(H)$ at $\theta$. Its class is the factor image of the two-seed
   evaluation of $H$, by the displayed identity in the paper. Hence it
   belongs to the filter generated by the image of $g$.
-* [1207–1251](paper.tex#L1207-L1251). In the product the two
+* [1207–1251](https://github.com/Javilop/erdos-739-chromatic-interpolation/blob/f6fa2c5538594b8ed249c861ea2c1ea65bc1d9d2/paper.tex#L1207-L1251). In the product the two
   coordinates can be strengthened separately because the old
   quadruple stays present. Decide the name for a **lower condition
   and an index** by direct refinement upstairs. There are at most
