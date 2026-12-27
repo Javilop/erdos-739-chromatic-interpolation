@@ -191,6 +191,30 @@ uses the spare subtree with label $\kappa$ disjoint from the low
 restriction. The lift with the required containment is built in the
 extension by the larger generic.
 
+### Projection check
+
+In [the second projection](paper.tex#L554-L577), assume $\delta>\kappa$.
+Work in $V[G]$. The order on partial maps puts extensions below their
+restrictions. For a condition $p$ the least missing ordinal $\alpha$ exists
+because the domain has size below $\kappa$. Put $s=p\restriction\alpha$.
+The recursive map on initial segments is order preserving, so extending
+$p$ always strengthens or preserves its image.
+
+The projection test asks for an image **below** a requested condition.
+If $a\leq\varphi(p)$, pick a successor of $s$ mapped to $a$ and fill just
+the gap at $\alpha$ with its last digit. The longer initial segment now
+visible may pass through coordinates already present in $p$. Its image
+is still below $a$. The only inputs here are the top element,
+$\kappa$-closure at limits of length below $\kappa$, and the size bound
+$\lvert\mathbb A\rvert\leq\delta$ for the successor choices. This argument
+does not invoke an equivalence of Boolean completions.
+
+For the quotient there is a separate issue. The images of two conditions
+can both lie in $h$ while their union reveals more coordinates. Being
+stronger than two members of a filter does not by itself imply membership
+in that filter. The paper avoids this inference by keeping the two raw
+restrictions fixed. The following table checks sufficiency of this choice.
+
 Here is a test of the [second projection and quotient](paper.tex#L554-L609).
 Take any finite same-colour family. Lemma 10 gives a ground condition
 by literal union. Test each projected coordinate of the union.

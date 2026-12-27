@@ -93,7 +93,7 @@ Foreman's 2009 model already has centered ideals at every successor of a singula
 |---|---|---|
 | 6 (Foreman; Tsukuura, Lemma 3.2) | μ collapses under F; F singularizes μ; the count κ^μ = κ of records; q₀ ∈ F_i below p | Holds. The common extension inside one centre lies below the condition that forced the contradiction. |
 | 10 | d = κ (block decomposition into d copies with < d support); first high node of label exactly d; cf d > ω for the record count; Engelking–Karłowicz colours under d^{<d} = d | Holds. Equal colours give agreement on common positions. Common high nodes have the same copy, so the union is legal. |
-| 11 | δ = κ versus δ > κ; whether the raw-factor record is needed; Silver's criterion for the lifted generic; independence of b_X from the name | Holds. The raw-factor record is needed, because the absorption map uses "longest initial segment" and is not monotone under unions. |
+| 11 | δ = κ versus δ > κ; how the raw-factor record is used; Silver's criterion for the lifted generic; independence of b_X from the name | Holds. The two raw factors suffice to control unions. The longest-initial-segment map is monotone under extension, but taking the union of compatible partial maps can expose entries beyond the previous first gaps. See the [projection check](SECOND-READ-96a4h8.md#projection-check). |
 | 13 | Length-2 sequences; the new-gap clauses of E's order | Holds. Only direct-extension compatibility is needed. |
 | 14 | w ∈ M and w ∈ j(A) (repeat point); r† ≤ j(r); the split at θ followed by a quadruple; genericity of k″g | Holds. The repeat point is used exactly where r† ≤ j(r) requires w ∈ j(A). |
 
@@ -174,7 +174,7 @@ This is consistent with Eskew–Sakai, since density is never claimed. The ideal
 
 **Lemmas 8–11, 13, 14 and 6.** All were found correct.
 - Lemma 10: gap 1. The statement gave only "d-centered", but Lemma 11 uses the union form. Version 2 restates Lemma 10 in that form.
-- Lemma 11: the raw-factor record is needed, because the absorption map is not monotone under unions.
+- Lemma 11: fixing the two raw factors is sufficient for the quotient argument. The proof makes no minimality claim about the record.
 - Lemma 14: the paper proves what E only sketches, namely the repeat-point insertion together with regularity.
 - Lemma 6: it is Tsukuura's Lemma 3.2, which Foreman stated without proof (gap 5). Version 2 credits both.
 
